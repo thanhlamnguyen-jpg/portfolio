@@ -1901,6 +1901,9 @@ function sizeStrip(){var s=$("wstrip"),tr=$("wtrack");if(!L.length||!tr.children
     if(mm){var g=parseFloat(getComputedStyle(c).rowGap)||0,th=0,n=0,pc=getComputedStyle(c);[].forEach.call(c.children,function(x){if(x!==m&&x.offsetHeight){th+=x.offsetHeight;n++}});
       var av=H-th-g*n-parseFloat(pc.paddingTop)-parseFloat(pc.paddingBottom)-6;w=Math.max(Math.min(av*ar,maxW),Math.min(mh*ar,maxW))}
     m.style.width=Math.round(w)+"px";m.style.height=Math.round(w/ar)+"px"});
+  /* a single wide piece: its words must stay on screen, so the picture yields whatever the words need */
+  if(wide||(L.length===1&&!mob)){var c0=tr.children[0],m0=c0&&c0.querySelector(".wm");
+    for(var it=0;m0&&it<4;it++){var ov=c0.offsetHeight-H+2;if(ov<=0)break;var ar1=m0.offsetWidth/m0.offsetHeight,nh=Math.max(140,m0.offsetHeight-ov);m0.style.height=Math.round(nh)+"px";m0.style.width=Math.round(nh*ar1)+"px"}}
   place2(true)}
 function place2(instant){var s=$("wstrip"),tr=$("wtrack"),c=tr.children,cur=c[gi];if(!cur||!L.length)return;
   if(VERT){var vh=s.clientHeight,lst=c[c.length-1],my=Math.max(0,lst.offsetTop+lst.offsetHeight-vh),y=MQ.matches?cur.offsetTop:Math.min(my,Math.max(0,cur.offsetTop-(vh-cur.offsetHeight)/2));
@@ -2091,6 +2094,7 @@ addEventListener("keydown",function(e){
 $("copy").onclick=function(){var b=this;function ok(t){b.textContent=t;setTimeout(function(){b.textContent="Sao chép"},1600)}
   try{navigator.clipboard.writeText("thanhlam.nguyen@gmail.com").then(function(){ok("Đã chép")},function(){ok("Hãy chép tay")})}catch(e){ok("Hãy chép tay")}};
 addEventListener("resize",function(){place();if(open>=0){dense();sizeStrip()}});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place();if(open>=0){dense();sizeStrip()}});
 place();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
 </script>
