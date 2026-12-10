@@ -1375,22 +1375,358 @@ body{font:400 15px/1.5 var(--body);-moz-osx-font-smoothing:grayscale}
 @media (max-width:760px){.detail.vert .wh .wkmo{margin-bottom:1px}.detail.vert .wh .wke{margin-top:2px}.detail.vert .wh .wks{margin-top:9px}.detail.vert .wx{margin-top:-2px}}
 @media (max-width:760px) and (max-height:700px){.detail.vert .wkm span:first-child{font-size:17px}.detail.vert .wkm span+span{font-size:13px}.detail.vert .wh .wks{margin-top:7px}.detail.vert .wks small{margin-bottom:2px}.wko{gap:4px}.wko li{padding:4px 8px;font-size:10.5px}.detail.vert .wx .rl{transform:scale(.88);transform-origin:left center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Intro + Profile: two opening panels ===== */
+.home{width:min(62vw,1080px);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,4.2vh,46px);padding-right:clamp(24px,4vw,64px)}
+.home .hero{flex:none;justify-content:flex-start}
+.home .info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,3.2vw,56px);align-items:end;justify-content:stretch}
+.home .quote{max-width:32ch;font-family:var(--display);font-size:clamp(16px,2.4vh,22px);line-height:1.4;font-weight:500;letter-spacing:-.01em;padding-left:clamp(14px,1.2vw,20px)}
+.home .stats{max-width:none}
+.pnext{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding:6px 0;border-bottom:1.5px solid currentColor;cursor:pointer}
+.pnext svg{width:15px;height:15px;transition:transform .3s var(--ease)}
+.pnext:hover svg{transform:translateX(4px)}
+.prof{flex:none;width:min(68vw,1160px);height:100%;min-height:0;display:grid;grid-template-columns:minmax(170px,.3fr) minmax(0,1fr);grid-template-rows:auto auto;align-content:center;column-gap:clamp(28px,4vw,72px);row-gap:clamp(18px,4vh,44px);padding:0 clamp(24px,4vw,64px);border-left:1px solid var(--line)}
+.phead{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:clamp(14px,2.6vh,26px);min-width:0}
+.phead .eyebrow{color:var(--accent)}
+.eras{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;position:relative}
+.eras li{position:relative;display:flex;flex-direction:column;gap:2px;padding:clamp(8px,1.6vh,14px) 0 clamp(8px,1.6vh,14px) 22px;border-left:1px solid var(--line)}
+.eras li::before{content:"";position:absolute;left:-4px;top:calc(clamp(8px,1.6vh,14px) + .35em);width:7px;height:7px;border-radius:50%;background:var(--tile);border:1.5px solid var(--accent)}
+.eras li:last-child::before{background:var(--accent)}
+.eras b{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+.eras span{font-family:var(--display);font-size:clamp(16px,2.3vh,20px);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.eras li:last-child span{color:var(--accent)}
+.ptext{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:clamp(10px,2vh,20px);max-width:66ch;min-width:0}
+.ptext p{margin:0;font-size:clamp(14px,1.9vh,16.5px);line-height:1.62;color:var(--muted)}
+.ptext .lead{font-family:var(--display);font-size:clamp(17px,2.55vh,23px);line-height:1.45;font-weight:500;letter-spacing:-.012em;color:var(--ink)}
+.prof .lines{grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.3fr);column-gap:clamp(20px,3vw,48px);border-top:0}
+.prof .lines>*{border-top:1px solid var(--line);border-bottom:0;padding:clamp(10px,1.6vh,14px) 0 0}
+.prof .lines .v{font-size:clamp(16px,2.4vh,20px)}
+.prof .lines .edu .v{font-size:clamp(14px,1.9vh,16px)}
+.prof .copy{margin-left:8px;font-size:12px}
+.intro .info .quote{animation:mvUp .8s .62s var(--ease) both}
+.intro .pnext{animation:mvUp .8s 1.05s var(--ease) both}
+.intro .prof{animation:mvFade 1s .9s var(--ease-ui) both}
+@media (max-width:1100px) and (min-width:761px){
+  .home{width:84vw}
+  .prof{width:84vw;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;row-gap:clamp(16px,3vh,32px)}
+  .phead{grid-row:1}.ptext{grid-column:1;grid-row:2}.prof .lines{grid-row:3}
+  .eras{flex-direction:row;border-top:1px solid var(--line)}
+  .eras li{flex:1;border-left:0;padding:12px 12px 0 0}
+  .eras li::before{left:0;top:-4px}
+  .eras li b{padding-top:4px}
+}
+@media (max-width:1100px) and (min-width:761px) and (max-height:800px){
+  .home .info{grid-template-columns:1fr}
+  .prof .lines{grid-template-columns:1fr 1.4fr}.prof .lines .edu{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .home{width:86vw;gap:clamp(12px,2.4vh,22px);padding-right:16px;justify-content:center}
+  .home .info{grid-template-columns:1fr;gap:clamp(12px,2.4vh,22px)}
+  .home .quote{font-size:clamp(14px,2.1vh,17px)}
+  .prof{width:86vw;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;row-gap:clamp(10px,2vh,18px);padding:0 16px}
+  .phead{grid-row:1;gap:10px}.ptext{grid-column:1;grid-row:2;gap:8px}.prof .lines{grid-row:3;grid-template-columns:1fr;row-gap:0}
+  .eras{flex-direction:row;border-top:1px solid var(--line)}
+  .eras li{flex:1;border-left:0;padding:9px 6px 0 0;gap:1px}
+  .eras li::before{left:0;top:-4px}
+  .eras b{font-size:10.5px;padding-top:2px}
+  .eras span{font-size:13px}
+  .ptext p{font-size:clamp(12.5px,1.75vh,14px);line-height:1.5}
+  .ptext .lead{font-size:clamp(14px,2.05vh,16.5px);line-height:1.42}
+  .prof .lines>*{padding:6px 0 5px}
+  .prof .lines .v{font-size:16px}
+  .prof .lines .edu .v{font-size:13.5px}
+}
+
+.home .lines.mo{display:none}
+@media (min-width:1101px){.phead{min-width:200px}.prof{grid-template-columns:minmax(200px,.34fr) minmax(0,1fr)}}
+@media (max-width:1100px) and (min-width:761px){
+  .prof{grid-template-columns:minmax(0,1fr)}
+  .prof .lines{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.prof .lines .edu{grid-column:1/-1}
+  .home .stats{max-width:460px}
+}
+@media (max-width:760px){
+  .home .lines.mo{display:grid}
+  .prof .lines{display:none}
+  .prof{grid-template-rows:auto auto}
+  .pnext{margin-top:2px}
+}
+@media (max-width:760px) and (max-height:700px){
+  .home{gap:10px}.home .info{gap:10px}
+  .home .hero .h{font-size:clamp(40px,12.5vw,60px)}
+  .home .quote{font-size:13px}
+  .home .stats b{font-size:34px}
+  .home .lines .v{font-size:16px}
+  .ptext p{font-size:12.5px;line-height:1.45}
+  .ptext .lead{font-size:14.5px;line-height:1.38}
+  .eras span{font-size:12.5px}
+  .home .role small{display:none}
+  .home .lines>*{padding:4px 0}
+}
+
+/* Profile v2: two equal paragraphs, no era list */
+.prof{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto auto auto;row-gap:clamp(16px,3.4vh,40px)}
+.phead{grid-column:1/-1;grid-row:1;min-width:0!important}
+.ptext{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);max-width:none}
+.ptext p,.ptext p:first-child{font-family:var(--display);font-size:clamp(15px,2.3vh,20px);line-height:1.6;font-weight:400;letter-spacing:-.005em;color:var(--ink)}
+.ptext p::first-line{font-weight:400}
+.prof .lines{grid-row:3}
+@media (max-width:1100px){
+  .prof{grid-template-columns:minmax(0,1fr)!important}
+  .ptext{grid-template-columns:minmax(0,1fr);row-gap:clamp(10px,2vh,18px);max-width:68ch}
+}
+@media (max-width:760px){
+  .prof{grid-template-rows:auto auto}
+  .ptext p,.ptext p:first-child{font-size:clamp(13px,1.95vh,15.5px);line-height:1.55}
+}
+@media (max-width:760px) and (max-height:700px){
+  .ptext p,.ptext p:first-child{font-size:13px;line-height:1.5}
+}
+
+/* KV message block: sub-lines sit tight under the message */
+.wkm{gap:0}
+.wkm span{line-height:1.12}
+.wkm span+span{margin-top:3px}
+.wki{margin-top:3px;gap:0}
+.wki i{line-height:1.35}
+
+/* Profile v3: picture collage + accented phrases */
+.ptext .hl{font-style:normal;font-weight:600;color:var(--accent);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--accent) 16%,transparent) 62%)}
+.ptext p:first-child::first-letter{font-family:var(--display);font-weight:700;font-size:3.1em;line-height:.9;float:left;margin:.06em .1em 0 0;color:var(--accent)}
+.pgal{display:grid;gap:10px;min-width:0;min-height:0}
+.pgal figure{margin:0;position:relative;overflow:hidden;border-radius:14px;background:var(--tile)}
+.pgal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .8s var(--ease),transform 1.2s var(--ease)}
+.prof.lit .pgal img,.prof:hover .pgal img{filter:none}
+.prof.lit .pgal .g1 img{transform:scale(1.04)}
+.pgal .g3 img{object-position:50% 30%}
+@media (min-width:1101px){
+  .prof{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;grid-template-rows:auto auto auto;column-gap:clamp(32px,4vw,64px)}
+  .pgal{grid-column:1;grid-row:1/4;align-self:stretch;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr;max-height:min(70vh,640px)}
+  .pgal .g1{grid-row:1/3}
+  .phead{grid-column:2!important;grid-row:1}
+  .ptext{grid-column:2!important;grid-row:2;grid-template-columns:minmax(0,1fr)!important;row-gap:clamp(10px,2vh,18px);max-width:62ch}
+  .prof .lines{grid-column:2!important;grid-row:3;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr)}
+  .prof .lines .edu{grid-column:1/-1}
+  .prof{width:min(78vw,1240px)}
+}
+@media (max-width:1100px){
+  .pgal{grid-row:1;grid-template-columns:1fr 1.25fr 1fr;height:clamp(96px,17vh,200px)}
+  .phead{grid-row:2!important}.ptext{grid-row:3!important}.prof .lines{grid-row:4!important}
+  .prof{grid-template-rows:auto auto auto auto!important}
+}
+@media (max-width:760px){
+  .pgal{height:clamp(84px,15vh,150px);gap:6px}
+  .pgal figure{border-radius:10px}
+  .prof{row-gap:clamp(8px,1.7vh,16px)!important}
+}
+@media (max-width:760px) and (max-height:700px){
+  .pgal{height:76px}
+  .ptext p:first-child::first-letter{font-size:2.5em}
+}
+
+@media (min-width:1101px){
+  .pgal{align-self:center;height:min(64vh,600px);max-height:none}
+  .ptext p,.ptext p:first-child{font-size:clamp(13.5px,1.9vh,17px)}
+  .prof{row-gap:clamp(12px,2.6vh,28px)}
+}
+.pgal .g1 img{object-position:50% 30%}.pgal .g3 img{object-position:72% 50%!important}
+@media (max-width:1100px) and (min-width:761px) and (max-height:800px){
+  .pgal{height:clamp(70px,13vh,110px)}
+  .ptext p,.ptext p:first-child{font-size:clamp(13px,2vh,15px);line-height:1.5}
+  .prof{row-gap:10px!important}
+}
+@media (max-width:1100px) and (min-width:761px){.ptext p,.ptext p:first-child{font-size:clamp(13px,1.75vh,16px);line-height:1.55}}
+
+/* language switch */
+.lang{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg,#f5f5f7) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-left:auto;position:relative;z-index:60}
+.lang button{font-family:var(--display);font-weight:600;font-size:11.5px;letter-spacing:.06em;color:var(--muted);padding:5px 10px;border-radius:999px;line-height:1;cursor:pointer;transition:background .25s,color .25s}
+.lang button.on{background:var(--ink);color:var(--bg,#fff)}
+.lang button:not(.on):hover{color:var(--ink)}
+html[lang=en] .detail.noside .projs::before{content:"Freelance & personal projects"}
+html[lang=en] .detail.noside .dfoot::before{content:"Works"}
+@media (max-width:760px){.lang{transition:transform .35s var(--ease)}body:has(.detail.on) .lang{transform:translateX(calc(-1 * (var(--dbw,78px) + 14px)))}}
+
+/* Profile v4: architectural photo as the panel background (collage removed) */
+.prof{position:relative;isolation:isolate;border-left:0;border-radius:22px;overflow:hidden;background:var(--tile)}
+.prof::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/prof-bg.webp) 70% 40%/cover no-repeat;transition:transform 1.6s var(--ease)}
+.prof::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--paper) 0%,color-mix(in srgb,var(--paper) 94%,transparent) 44%,color-mix(in srgb,var(--paper) 55%,transparent) 66%,color-mix(in srgb,var(--paper) 0%,transparent) 92%)}
+.prof.lit::before{transform:scale(1.04)}
+@media (min-width:1101px){
+  .prof{width:min(80vw,1280px);grid-template-columns:minmax(0,min(62ch,56%)) minmax(0,1fr)!important;grid-template-rows:auto auto auto;padding:0 clamp(32px,4.4vw,72px)}
+  .phead{grid-column:1!important;grid-row:1}
+  .ptext{grid-column:1!important;grid-row:2;max-width:none}
+  .prof .lines{grid-column:1!important;grid-row:3}
+}
+@media (max-width:1100px){
+  .prof::before{background-position:60% 20%}
+  .prof::after{background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 10%,transparent) 0%,color-mix(in srgb,var(--paper) 70%,transparent) 20%,var(--paper) 36%,var(--paper) 100%)}
+  .prof{grid-template-rows:auto auto auto!important;align-content:end;padding-bottom:clamp(18px,3vh,36px)}
+  .phead{grid-row:1!important}.ptext{grid-row:2!important}.prof .lines{grid-row:3!important}
+}
+@media (max-width:760px){.prof{border-radius:16px;padding-left:18px;padding-right:18px}}
+.prof::before{filter:contrast(1.18) brightness(.9)}
+.prof::after{background:linear-gradient(90deg,var(--paper) 0%,color-mix(in srgb,var(--paper) 96%,transparent) 40%,color-mix(in srgb,var(--paper) 70%,transparent) 52%,color-mix(in srgb,var(--paper) 0%,transparent) 74%)}
+@media (min-width:1101px){.prof .lines{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}}
+@media (max-width:1100px){.prof::after{background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--paper) 30%,transparent) 14%,color-mix(in srgb,var(--paper) 92%,transparent) 27%,var(--paper) 34%,var(--paper) 100%)}}
+@media (min-width:1101px){.prof{grid-template-columns:minmax(0,min(64ch,60%)) minmax(0,1fr)!important}.prof .lines{grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr)}.prof .lines .v{white-space:nowrap;font-size:clamp(15px,2.1vh,19px)}}
+
+/* Profile v5: photo bleeds top/bottom and into the intro, stops at the line before the first workplace; text sits on the photo */
+.home{position:relative;z-index:2}
+.prof{--bleed:clamp(48px,9vw,190px);border-radius:0!important;overflow:visible!important;background:transparent!important}
+@media (max-width:760px){.prof{border-radius:0!important}}
+.prof::before{left:calc(-1 * var(--bleed));right:0;top:0;bottom:0;background-position:62% 45%;filter:contrast(1.12) brightness(.97);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--bleed));mask-image:linear-gradient(90deg,transparent 0,#000 var(--bleed))}
+.prof::after{left:calc(-1 * var(--bleed));right:0;background:color-mix(in srgb,var(--paper) 52%,transparent)!important;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--bleed));mask-image:linear-gradient(90deg,transparent 0,#000 var(--bleed))}
+.prof .phead,.prof .ptext,.prof .lines{text-shadow:0 0 1px var(--paper),0 0 6px var(--paper),0 0 14px var(--paper),0 0 26px var(--paper)}
+.prof .ptext p{color:var(--ink)}
+.prof .ptext .hl{text-shadow:none;background:color-mix(in srgb,var(--paper) 82%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--paper) 82%,transparent);border-radius:2px}
+.prof .lines>*{border-top-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.prof .lines .k{color:var(--ink);opacity:.72}
+.prof .copy{text-shadow:none}
+@media (min-width:1101px){
+  .prof{width:min(58vw,920px);grid-template-columns:minmax(0,1fr)!important;padding:0 clamp(32px,3.6vw,64px)}
+}
+@media (max-width:1100px){
+  .prof::before{background-position:58% 40%}
+  .prof{align-content:center}
+}
+@media (max-width:760px){.prof{--bleed:22px}}
+
+.prof::after{background:radial-gradient(ellipse 62% 58% at 50% 52%,color-mix(in srgb,var(--paper) 74%,transparent) 0%,color-mix(in srgb,var(--paper) 62%,transparent) 55%,color-mix(in srgb,var(--paper) 28%,transparent) 100%)!important}
+@media (min-width:1101px){.prof::after{background:radial-gradient(ellipse 55% 60% at calc(50% + var(--bleed)/2) 50%,color-mix(in srgb,var(--paper) 76%,transparent) 0%,color-mix(in srgb,var(--paper) 64%,transparent) 60%,color-mix(in srgb,var(--paper) 22%,transparent) 100%)!important}}
+.prof::before{filter:contrast(1.05) brightness(1)}
+
+/* Profile v6: high-key, airy version of the photo (as in the reference) */
+.prof{--bleed:clamp(80px,20vw,400px)}
+.prof::before{transform:scaleX(-1);background-position:42% 22%;background-size:cover;filter:grayscale(1) brightness(1.13) contrast(.7)}
+.prof.lit::before{transform:scaleX(-1) scale(1.04)}
+.prof::after{background:radial-gradient(ellipse 58% 62% at calc(50% + var(--bleed)/2) 50%,color-mix(in srgb,var(--paper) 58%,transparent) 0%,color-mix(in srgb,var(--paper) 42%,transparent) 60%,color-mix(in srgb,var(--paper) 8%,transparent) 100%)!important}
+.prof::before{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) calc(var(--bleed)*.5),#000 var(--bleed));mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) calc(var(--bleed)*.5),#000 var(--bleed))}
+@media (max-width:1100px){.prof::before{background-position:40% 18%}.prof::after{background:radial-gradient(ellipse 75% 60% at 50% 52%,color-mix(in srgb,var(--paper) 60%,transparent) 0%,color-mix(in srgb,var(--paper) 44%,transparent) 60%,color-mix(in srgb,var(--paper) 10%,transparent) 100%)!important}}
+@media (max-width:760px){.prof{--bleed:22px}}
+.prof::before{filter:grayscale(1) contrast(.5) brightness(1.55)}
+/* Profile v7: user's pre-faded photo, shown as is */
+.prof::before{transform:none!important;filter:none!important;background-position:30% 40%}
+.prof.lit::before{transform:scale(1.03)!important}
+.prof::after{background:radial-gradient(ellipse 58% 62% at calc(50% + var(--bleed)/2) 50%,color-mix(in srgb,var(--paper) 40%,transparent) 0%,color-mix(in srgb,var(--paper) 22%,transparent) 60%,transparent 100%)!important}
+@media (max-width:1100px){.prof::before{background-position:35% 45%}.prof::after{background:radial-gradient(ellipse 75% 60% at 50% 52%,color-mix(in srgb,var(--paper) 45%,transparent) 0%,color-mix(in srgb,var(--paper) 25%,transparent) 60%,transparent 100%)!important}}
+.prof::before{background-position:right 40%!important}
+.prof::after{background:radial-gradient(ellipse 60% 64% at calc(50% + var(--bleed)/2) 50%,color-mix(in srgb,var(--paper) 62%,transparent) 0%,color-mix(in srgb,var(--paper) 45%,transparent) 60%,color-mix(in srgb,var(--paper) 10%,transparent) 100%)!important}
+@media (max-width:1100px){.prof::before{background-position:center 45%!important}.prof::after{background:radial-gradient(ellipse 78% 62% at 50% 52%,color-mix(in srgb,var(--paper) 64%,transparent) 0%,color-mix(in srgb,var(--paper) 46%,transparent) 60%,color-mix(in srgb,var(--paper) 12%,transparent) 100%)!important}}
+@media (min-width:1101px){
+  .prof{width:min(72vw,1180px);grid-template-columns:minmax(0,min(60ch,62%)) minmax(0,1fr)!important}
+  .prof .phead,.prof .ptext,.prof .lines{grid-column:1!important}
+  .prof::after{background:radial-gradient(ellipse 48% 66% at calc(var(--bleed) + 34%) 50%,color-mix(in srgb,var(--paper) 62%,transparent) 0%,color-mix(in srgb,var(--paper) 40%,transparent) 62%,transparent 100%)!important}
+}
+@media (min-width:1101px){
+  .prof::before{background-size:auto 112%!important;background-position:right 30%!important;background-color:var(--paper)}
+  .prof::after{background:linear-gradient(90deg,color-mix(in srgb,var(--paper) 30%,transparent) 0%,color-mix(in srgb,var(--paper) 30%,transparent) 50%,transparent 75%)!important}
+  .prof{width:min(70vw,1120px)}
+}
+@media (max-width:1100px){.prof::before{background-position:22% 50%!important}}
+@media (min-width:1101px){
+  .prof{container-type:size}
+  .prof::after{background:linear-gradient(90deg,var(--paper) 0,var(--paper) calc(100% - 74.7cqh),color-mix(in srgb,var(--paper) 55%,transparent) calc(100% - 74.7cqh + 14cqh),transparent calc(100% - 74.7cqh + 34cqh))!important}
+}
+/* the line before the first workplace is a hard wall: nothing of the Profile background may cross it */
+.prof{clip-path:inset(-50vh 0 -50vh -100vw)}
+.prof.lit::before,.prof::before{transform:none!important}
+/* no effects on the text over the photo: contrast comes from where the photo is cropped */
+.prof .phead,.prof .ptext,.prof .lines,.prof .ptext .hl,.prof .copy{text-shadow:none!important}
+.prof .ptext .hl{background:none!important;box-shadow:none!important}
+@media (max-width:1100px){
+  .prof::before{background-size:auto 150%!important;background-position:0% 52%!important}
+  .prof::after{background:color-mix(in srgb,var(--paper) 28%,transparent)!important}
+}
+@media (max-width:760px){.prof::before{background-size:auto 165%!important;background-position:0% 50%!important}}
+@media (max-width:1100px) and (min-width:761px){.prof::before{background-size:cover!important;background-position:0% 50%!important}}
+@media (max-width:1100px){.prof::after{background:color-mix(in srgb,var(--paper) 48%,transparent)!important}}
+/* Profile v8: landscape photo, white side under the text */
+.prof::before{background-size:cover!important;background-position:right center!important;background-color:transparent}
+.prof::after{background:none!important}
+@media (min-width:1101px){.prof::after{background:none!important}}
+@media (max-width:1100px){.prof::before{background-size:cover!important;background-position:8% center!important}.prof::after{background:color-mix(in srgb,var(--paper) 22%,transparent)!important}}
+@media (min-width:1101px){
+  .prof::before{background-size:auto 100%!important;background-position:right center!important}
+  .prof::after{background:linear-gradient(90deg,var(--paper) 0,var(--paper) calc(100% - 154cqh),transparent calc(100% - 154cqh + 30cqh))!important}
+}
+/* v9: transparent-fade WebP from the designer: no extra overlays or masks needed */
+.prof::before{background-image:url(img/prof-bg.webp)!important;background-size:cover!important;background-position:right center!important;-webkit-mask-image:none!important;mask-image:none!important}
+.prof::after{background:none!important}
+@media (min-width:1101px){.prof::after{background:none!important}}
+@media (max-width:1100px){.prof::before{background-position:62% center!important}.prof::after{background:none!important}}
+@media (max-width:1100px){.prof::before{background-position:42% center!important}}
+.prof::before{opacity:.5}
+@media (min-width:1101px){
+  .prof{--bleed:62vw;width:min(50vw,760px);grid-template-columns:minmax(0,1fr)!important}
+}
+/* contacts live on the Intro at every size; the Profile panel holds text only */
+.home .lines.mo{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.4fr);column-gap:clamp(16px,2.4vw,40px);border-top:0}
+.home .lines.mo>*{border-top:1px solid var(--line);border-bottom:0;padding:clamp(8px,1.4vh,12px) 0 0}
+.home .lines.mo .v{font-size:clamp(14px,2vh,18px)}
+.home .lines.mo .edu .v{font-size:clamp(12.5px,1.7vh,15px)}
+.prof .lines{display:none!important}
+@media (max-width:1100px){.home .lines.mo{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.home .lines.mo .edu{grid-column:1/-1}}
+@media (max-width:760px){.home .lines.mo{grid-template-columns:1fr;row-gap:0}.home .lines.mo>*{padding:6px 0 5px}}
+@media (min-width:761px) and (max-height:720px){.home{gap:clamp(10px,2.4vh,22px)}.home .stats b{font-size:clamp(28px,6vh,44px)}}
+@media (min-width:761px){
+  .home .hero .h{font-size:clamp(44px,min(8.6vw,12vh),124px)}
+  .home .info{grid-template-columns:minmax(0,1fr) auto!important}
+  .home{gap:clamp(12px,3vh,36px)}
+}
+@media (min-width:761px) and (max-height:800px){.home .lines.mo>*{padding-top:6px}.home .hero .role small{display:none}}
+/* Intro back to the original two-column layout: name + quote left, figures + contacts right */
+@media (min-width:761px){
+  .home{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr);grid-template-rows:auto auto;align-content:center;column-gap:clamp(28px,4.5vw,80px);row-gap:clamp(14px,3vh,32px);width:min(80vw,1360px)}
+  .home .hero{grid-column:1;grid-row:1;gap:clamp(10px,2vh,20px)}
+  .home .info{grid-column:2;grid-row:1/3;align-self:center;display:flex!important;flex-direction:column;gap:clamp(12px,2.6vh,26px)}
+  .home .pnext{grid-column:1;grid-row:2;align-self:start}
+  .home .lines.mo{display:grid!important;grid-template-columns:minmax(0,1fr)!important;border-top:1px solid var(--line)}
+  .home .lines.mo>*{border-top:0!important;border-bottom:1px solid var(--line);padding:clamp(6px,1.4vh,11px) 0!important}
+  .home .lines.mo .v{font-size:clamp(17px,2.8vh,24px)}
+  .home .lines.mo .edu .v{font-size:clamp(14px,2vh,17px)}
+  .home .hero .role small{display:block!important}
+  .home .stats{max-width:440px}
+}
+@media (min-width:761px) and (max-width:1100px){.home{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);width:88vw}}
+@media (min-width:761px){.home .pnext{justify-self:start;width:auto}}
+@media (min-width:761px) and (max-width:1100px){.home .hero .h{font-size:clamp(40px,min(6.4vw,10vh),72px)}}
+@media (min-width:1101px){.home .hero .h{font-size:clamp(44px,min(6.6vw,12vh),124px)}}
+@media (min-width:761px) and (max-width:1100px){.home .lines.mo .v{font-size:clamp(14px,2vw,18px)}}
+/* info column: figures and contacts share one left edge and one width */
+@media (min-width:761px){.home .info{align-items:stretch!important;justify-content:center}.home .info>.stats,.home .info>.lines{width:100%;max-width:none;margin:0}}
+/* contacts: email and its copy link wrap cleanly to the same left edge */
+.home .lines .v{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px}
+.home .lines .copy{margin-left:0!important}
+.home .lines .edu .v{display:block}
+@media (min-width:1101px){.home .lines.mo .v{font-size:clamp(15px,min(2.8vh,1.55vw),24px)}}
+@media (max-width:760px) and (max-height:760px){
+  .home .hero .role small{display:none!important}
+  .home{gap:clamp(8px,1.6vh,14px)!important}
+  .home .hero .h{font-size:clamp(38px,11.5vw,52px)}
+  .home .stats b{font-size:clamp(30px,5.4vh,40px)}
+  .home .lines.mo>*{padding:4px 0!important}
+}
+/* Profile text: plain paragraphs, key words in bold, no drop cap */
+.ptext p:first-child::first-letter{float:none!important;font:inherit!important;color:inherit!important;margin:0!important}
+.ptext strong{font-weight:700;color:var(--ink)}
+.ptext p,.ptext p:first-child{color:var(--ink)}
 </style>
 </head>
 <body class="intro">
 <div class="board">
   <header class="top">
     <button class="brand" id="brand" aria-label="Về màn giới thiệu"><b>NTL</b><span>Head of Creative</span></button>
+    <div class="lang" id="lang" role="group" aria-label="Ngôn ngữ / Language" data-notr><button type="button" data-l="vi" aria-label="Tiếng Việt">VI</button><button type="button" data-l="en" aria-label="English">EN</button></div>
   </header>
   <main class="main" id="main">
     <div class="stripwrap" id="sw"><div class="strip" id="strip">
-      <section class="home" aria-label="Giới thiệu và liên hệ">
+      <section class="home" aria-label="Giới thiệu">
         <div class="hero">
           <p class="eyebrow"><span>Creative Direction</span> · <span>Brand Strategy &amp; Identity</span> · <span>Art Direction</span> · <span>Advertising Production</span></p>
           <h1 class="h"><span class="ln"><span>Nguyen</span></span><em class="ln"><span>Thanh Lam</span></em></h1>
           <p class="role">Head of Creative &amp; Production<small>Trưởng phòng Sáng tạo &amp; Sản xuất, Scots English · 2024 đến nay</small></p>
           <p class="quote">Creative không chỉ là tạo ra hình ảnh đẹp mà là giải quyết bài toán kinh doanh thông qua trải nghiệm thương hiệu.</p>
-          <p class="sum">Art &amp; Creative Director với hơn 15 năm kinh nghiệm trong Branding, Creative Direction, Marketing Production, Digital Product và Team Leadership, từ agency, production house đến các tập đoàn giáo dục, thẩm mỹ, dịch vụ và sản phẩm sức khỏe.</p>
         </div>
         <div class="info">
           <div class="stats">
@@ -1398,11 +1734,26 @@ body{font:400 15px/1.5 var(--body);-moz-osx-font-smoothing:grayscale}
             <div><b>07</b><span>lĩnh vực</span></div>
             <div><b>20+</b><span>thương hiệu</span></div>
           </div>
-          <div class="lines">
-            <div><span class="k">Điện thoại</span><span class="v">0973 983 987</span></div>
-            <div><span class="k">Email</span><span class="v">thanhlam.nguyen@gmail.com<button class="copy" id="copy">Sao chép</button></span></div>
-            <div class="edu"><span class="k">Học vấn</span><span class="v">Bachelor of Multimedia (Hons.) · Virtual Reality<small>Multimedia University, Malaysia · 2007</small></span></div>
-          </div>
+        <div class="lines mo">
+          <div><span class="k">Phone</span><span class="v">0973 983 987</span></div>
+          <div><span class="k">Email</span><span class="v">thanhlam.nguyen@gmail.com<button class="copy">Sao chép</button></span></div>
+          <div class="edu"><span class="k">Education</span><span class="v">Bachelor of Multimedia (Hons.) · Virtual Reality<small>Multimedia University, Malaysia · 2007</small></span></div>
+        </div>
+        </div>
+        <button class="pnext" id="pnext" type="button">Đọc Profile<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      </section>
+      <section class="prof" aria-label="Profile và liên hệ">
+        <div class="phead">
+          <p class="eyebrow">Profile</p>
+        </div>
+        <div class="ptext">
+          <p>Trải qua <strong>15 năm</strong> trong lĩnh vực Sáng tạo, tôi đã chứng kiến và thích nghi với những bước chuyển mình lớn của ngành: từ thời kỳ thiết kế <strong>thủ công</strong>, cuộc cách mạng <strong>máy tính</strong>, sự phát triển của <strong>Internet</strong> cho đến kỷ nguyên <strong>AI</strong>. Mỗi bước chuyển mình của công nghệ đều mở ra những <strong>chân trời sáng tạo rộng lớn hơn</strong>, giúp tôi không ngừng <strong>đổi mới tư duy</strong>, mở rộng khả năng và vượt qua những giới hạn trong cách tiếp cận vấn đề.</p>
+          <p>Xuyên suốt hành trình đó, tư duy <strong>lấy người dùng làm trọng tâm</strong> luôn là nền tảng định hình cách tôi tiếp cận mọi vấn đề sáng tạo. Tôi tin rằng thiết kế không chỉ là tạo ra những sản phẩm đẹp mắt, mà còn là <strong>nghệ thuật giải quyết vấn đề</strong>, kết nối con người và tạo ra <strong>giá trị thực tiễn</strong>. Chính tư duy đó giúp tôi tự tin tiếp cận những thách thức mới, chuyển hóa ý tưởng thành những <strong>giải pháp sáng tạo</strong> thiết thực và hiệu quả.</p>
+        </div>
+        <div class="lines">
+          <div><span class="k">Phone</span><span class="v">0973 983 987</span></div>
+          <div><span class="k">Email</span><span class="v">thanhlam.nguyen@gmail.com<button class="copy" id="copy">Sao chép</button></span></div>
+          <div class="edu"><span class="k">Education</span><span class="v">Bachelor of Multimedia (Hons.) · Virtual Reality<small>Multimedia University, Malaysia · 2007</small></span></div>
         </div>
       </section>
     </div></div>
@@ -1432,7 +1783,7 @@ var R=[
  tasks:["Định hướng sáng tạo: Xây dựng tầm nhìn, ý tưởng và phong cách sáng tạo tổng thể cho toàn bộ các dự án.", "Định hướng và kiểm soát chất lượng hình ảnh, nhân vật, bối cảnh, animation, UI/UX và các yếu tố mỹ thuật trong các dự án."],p:["Đầm Sen Water Park App","Kohler AR","Rocket Web AR Namecard","TapTet","Tapkids Animal","Tapkids Vehicle"]},
 {id:"afood",y:"2018",y2:"",org:"afoodvn",pos:"Founder",img:"co-afood",num:"01",lab:"studio quay chụp tự dựng",alt:1,note:"Xây dựng & phát triển kênh nội dung ẩm thực, phụ trách ý tưởng, định hướng hình ảnh và tổ chức sản xuất.",
  tasks:["Xây dựng, thiết lập và tối ưu hệ thống sản xuất Media toàn diện, bao gồm Studio quay phim, chụp ảnh và hậu kỳ.","Định hướng chiến lược nội dung và ngôn ngữ nghệ thuật cho toàn bộ sản phẩm truyền thông đa nền tảng (Facebook, YouTube, Pinterest, Flickr), đảm bảo tính nhất quán về hình ảnh và bản sắc thương hiệu."],p:["Studio quay chụp"]},
-{id:"dkt",y:"2018",y2:"– 2021",org:"DKT International",pos:"Quản lý định hướng thiết kế / Brand Manager",img:"co-dkt2",bub:"3 nhãn hàng · 7 TVC",note:"Phụ trách toàn bộ hình ảnh 3 nhãn hàng: New Choice, OK và Fiesta.",
+{id:"dkt",y:"2018",y2:"– 2021",org:"DKT International",pos:"Art Director / Brand Manager",img:"co-dkt2",bub:"3 nhãn hàng · 7 TVC",note:"Phụ trách toàn bộ hình ảnh 3 nhãn hàng: New Choice, OK và Fiesta.",
  tasks:["Chịu trách nhiệm định hướng mỹ thuật và quản lý hình ảnh thương hiệu của DKT International, Goldenchoice và 3 nhãn hàng trực thuộc (OK Condom, Fiesta Condom & Newchoice).","Xây dựng concept sáng tạo, định hướng phong cách hình ảnh và trực tiếp phát triển Key Visual cho các chiến dịch truyền thông, marketing.","Quản lý, điều phối Agency, Production House và các đối tác sản xuất; kiểm soát chất lượng và tiến độ triển khai dự án."],p:["Goldenchoice: Website Rebuild","Goldenchoice: Calendar","OK: 2 TVC","OK: Zalo Sticker, POSM","Newchoice: 3 TVC","Newchoice Reminder (app)","Fiesta: 2 TVC","Fiesta: Website","Fiesta: Packaging & Brand Identity","POSM Newchoice & Fiesta"]},
 {id:"tnh",y:"2021",y2:"",org:"SOJO Hotels",pos:"Giám đốc khắc họa phong cách",img:"co-sojo3",num:"SOJO",lab:"Hotels trên toàn quốc",note:"Phụ trách toàn bộ hình ảnh và artwork cho hệ thống khách sạn SOJO.",
  tasks:["Xây dựng, quản lý và triển khai hệ thống nhận diện thương hiệu Tập đoàn và các đơn vị thành viên.","Thiết kế, sản xuất các ấn phẩm, hình ảnh, video và vật phẩm trang trí phục vụ hoạt động Marketing, Truyền thông và nội bộ.","Thiết kế các ấn phẩm quảng cáo trên nền tảng Digital và các ứng dụng thương hiệu.","Giám sát, kiểm soát chất lượng sản phẩm thiết kế và media từ các nhà cung cấp, đối tác sản xuất.","Hỗ trợ triển khai các hoạt động truyền thông, marketing và phát triển thương hiệu trên toàn hệ thống."],p:["Refresh nhận diện SOJO Hotels"]},
@@ -1715,7 +2066,7 @@ function pad(n){return(n<10?"0":"")+n}
 var MQ=matchMedia("(max-width:760px)");
 
 /* ---------- strip: item 0 is the intro, then one item per workplace ---------- */
-var xi=0,open=-1,dragged=false,N=R.length+1,railT=0,litT=0;
+var HN=2,xi=0,open=-1,dragged=false,N=R.length+HN,railT=0,litT=0;
 $("track").onclick=function(e){var r=this.getBoundingClientRect();goX(Math.round((e.clientX-r.left)/r.width*(N-1)))};
 R.forEach(function(r,i){
   var bk=(P[r.id]||[]).filter(function(pj){return (pj[3]==="book"||pj[3]==="gl")&&works(r.id).some(function(w){return w[5]===pj[0]})});
@@ -1729,7 +2080,7 @@ R.forEach(function(r,i){
        :'<div class="media num'+(r.alt?" alt":"")+'"><b>'+r.num+'</b><span>'+esc(r.lab)+'</span></div>';
   s.innerHTML='<div class="yr">'+r.y+(r.y2?'<small>'+r.y2+'</small>':'')+'</div><div class="org">'+esc(r.org)+'</div><div class="pos">'+esc(r.pos)+'</div>'+m+'<div class="note">'+esc(r.note)+'</div>';
   s.setAttribute("aria-label",r.org+", xem portfolio");
-  s.onclick=function(){if(dragged)return;xi=i+1;place();openJob(i)};
+  s.onclick=function(){if(dragged)return;xi=i+HN;place();openJob(i)};
   $("strip").appendChild(s);
 });
 function place(){
@@ -1739,8 +2090,8 @@ function place(){
   $("strip").style.transform="translateX("+(-x)+"px)";
   [].forEach.call(it,function(s,i){s.classList.toggle("cur",i===xi);if(i!==xi)s.classList.remove("lit")});
   clearTimeout(litT);litT=setTimeout(function(){it[xi].classList.add("lit")},420);
-  var r=R[xi-1];$("fill").style.width=(xi/(N-1)*100)+"%";
-  $("rl").innerHTML=xi?'<b>'+esc(r.y)+'</b>'+(r.y2?'<small>'+esc(r.y2)+'</small>':''):'<b>Profile</b>';
+  var r=R[xi-HN];$("fill").style.width=(xi/(N-1)*100)+"%";
+  $("rl").innerHTML=xi>=HN?'<b>'+esc(r.y)+'</b>'+(r.y2?'<small>'+esc(r.y2)+'</small>':''):'<b>'+(xi?'Profile':'Intro')+'</b>';
   var rl=$("rail");rl.classList.add("moving");clearTimeout(railT);railT=setTimeout(function(){rl.classList.remove("moving")},1400);
   $("rc").textContent=pad(xi)+" / "+pad(N-1);
   arrows();
@@ -1756,7 +2107,7 @@ function step(d){if($("rlock").classList.contains("on")||($("pv")&&$("pv").class
   if($("lb").classList.contains("on")){show(gi+d);return}
   if(open>=0){if(L.length)show(gi+d)}else goX(xi+d)}
 $("xp").onclick=function(){step(-1)};$("xn").onclick=function(){step(1)};
-$("brand").onclick=function(){goX(0)};
+$("brand").onclick=function(){goX(0)};$("pnext").onclick=function(e){e.stopPropagation();goX(1)};
 
 /* what each key visual says, read off the banner (figures, dates, faces) with a line on its idea */
 var KVI={"sc-2025-01b":{c:"",n:1,t:["Event", "Internal Communications"],m:["Dare to Shine – Dare to Soar"],f:[],p:""},"sc-2026-12":{c:"",n:1,t:["Promotion", "Communication", "Event"],m:["Experience Christmas", "Giáng sinh về – Học mê say"],o:["Ưu đãi 40% học phí", "Miễn phí học thử"],f:[],p:""},"sc-2026-11":{c:"",n:1,t:["Brand Communication", "Internal Communications", "Promotion", "Event"],d:"Tháng 11 trở thành dịp đặc biệt để gửi lời tri ân đến những người thầy, người cô luôn tận tụy trên hành trình gieo mầm tri thức và chắp cánh ước mơ. Scots English gửi lời cảm ơn chân thành đến thầy cô và ba mẹ – những người luôn dành tâm huyết, tình yêu thương để vun đắp hành trình trưởng thành của hơn 100.000 học viên.",m:["Ngàn lời Tri ân", "To our teachers with love"],f:[],p:""},"sc-2026-09":{c:"",n:1,t:["Brand Communication", "Internal Communications", "Promotion", "Event"],d:"10 năm đồng hành cùng hơn 100.000 ước mơ trên hành trình chinh phục tiếng Anh và khai mở tiềm năng, Scots English gửi tặng những ưu đãi đặc biệt nhân dịp sinh nhật 10 tuổi như một lời tri ân tới ba mẹ và các bạn nhỏ đã tin tưởng lựa chọn Scots English suốt chặng đường qua.",m:["Siêu sinh nhật 10 năm", "Ưu đãi lớn nhất 2026"],o:["10.000 Học bổng 1 tháng", "10.000 Quà tặng tri ân"],f:[],p:""},"sc-2026-05":{c:"",n:1,t:["Brand Communication", "Internal Communications", "Event"],m:["Học tập toàn diện", "Trải nghiệm sáng tạo", "CK Phonics (3–6 tuổi) – CK English (6–8 tuổi)"],f:[],p:""},"sc-2026-04":{c:"",n:1,t:["Brand Communication", "Internal Communications"],m:["10 years Unlock Gen α"],f:[],p:""},"sc-2026-03":{c:"",n:1,t:["Brand Communication", "Internal Communications"],m:["Unlock the best in you"],f:[],p:""},"sc-2026-01":{c:"",n:1,t:["Brand Communication", "Internal Communications", "Promotion", "Event"],m:["Xuân khai sắc · Trí khai hoa"],o:["Học bổng 45%", "Tặng balo ham học"],f:[],p:""},"sc-2025-12":{c:"",n:1,t:["Brand Communication", "Promotion", "Event"],m:["The Christmas Wish"],f:[],p:""},"sc-2025-11":{c:"",n:1,t:["Brand Communication", "Internal Communications", "Promotion", "Event"],m:["The Grateful Heart", "Happy Teacher's Day 20/11"],f:[],p:""},"sc-2025-09":{c:"",n:1,t:["Internal Communications", "Brand Communication"],m:["Tổ quốc trong tim", "2/9/1945 – 2/9/2025"],f:[],p:""},"sc-2025-04":{c:"",n:1,t:["Event", "Brand Communication"],m:["Summer Around The World 2025"],f:[],p:""},"sc-2025-02":{c:"",n:1,t:["Promotion"],m:["Ưu đãi Khai xuân – Khởi đầu Tri thức"],o:["Học bổng lên tới 12 tháng", "Miễn phí học thử"],f:[],p:""},"sc-2025-01":{c:"",n:1,t:["Brand Communication", "Internal Communications", "Promotion", "Event"],m:["Xuân trao Tri thức – Tết vạn điều hay"],o:["Học bổng lên đến 50%", "Miễn phí học thử"],f:[],p:""},
@@ -1883,9 +2234,9 @@ function sizeStrip(){var s=$("wstrip"),tr=$("wtrack");if(!L.length||!tr.children
       function tight(list){list.forEach(function(t){if(c.offsetHeight>lim)c.classList.add(t)})}
       /* phone: the picture stays edge to edge; it is cropped a little before the words give way */
       function crop(f){if(mob&&c.offsetHeight>lim){var fh=gb.width/ar,nh=Math.max(fh*f,m.offsetHeight-(c.offsetHeight-lim));if(nh<m.offsetHeight)m.style.height=Math.round(nh)+"px"}}
-      if(mob){crop(.8);tight(["kt7"]);crop(.6);tight(["kt9","kt8"])}else tight(["kt1","kt2","kt4","kt3","kt5","kt6","kt7","kt8"]);
-      /* last resort only: the picture gives way, still centred on the screen */
-      if(mob&&c.offsetHeight>lim){var nh=Math.max(gb.width*.8/ar*.6,m.offsetHeight-(c.offsetHeight-lim)),nw=nh*ar;m.style.height=Math.round(nh)+"px";m.style.width=Math.round(nw)+"px";m.style.marginLeft=Math.round(-bx+(gb.width-nw)/2)+"px";c.classList.remove("kbl")}});place2(true);return}
+      /* phone: the picture always runs edge to edge and is never cropped; the words shorten first, and only as a last resort the picture scales down whole */
+      function fit(minF){if(mob&&c.offsetHeight>lim){var fh=gb.width/ar,nh=Math.max(fh*minF,m.offsetHeight-(c.offsetHeight-lim));if(nh<m.offsetHeight-1){var nw=nh*ar;m.style.height=Math.round(nh)+"px";m.style.width=Math.round(nw)+"px";m.style.marginLeft=Math.round(-bx+(gb.width-nw)/2)+"px";c.classList.toggle("kbl",nw>=gb.width-1)}}}
+      if(mob){m.style.width=Math.round(gb.width)+"px";m.style.height=Math.round(gb.width/ar)+"px";m.style.marginLeft=(-bx)+"px";c.classList.add("kbl");tight(["kt7","kt9","kt8","kt6"]);fit(.3)}else tight(["kt1","kt2","kt4","kt3","kt5","kt6","kt7","kt8"])});place2(true);return}
   /* a single work is shown as a feature: the full height for the piece, its text standing beside it */
   var ar0=L.length?ratio(L[0]):1,stackW=Math.min(Wd,(H-120)*ar0),sideW=Math.min(Math.max(240,Wd-Math.min(470,Wd*.46)),H*ar0);
   var wide=L.length===1&&!mob&&ar0>1.2&&(stackW>=sideW||!!PLIST[L[0][1]]),bleed=L.length===1&&mob&&ratio(L[0])>1.2;
@@ -1977,7 +2328,7 @@ function openJob(i){var r=R[i];open=i;var ps=P[r.id]||[],p0=ps.filter(function(p
   $("projs").classList.remove("settled");
   setProj(r,p0?p0[0]:null);d.classList.toggle("solo",!L.length);dense();
   d.setAttribute("aria-hidden","false");$("main").classList.add("deep");
-  var card=$("strip").children[i+1];clearTimeout(curT);
+  var card=$("strip").children[i+HN];clearTimeout(curT);
   if(MQR.matches){d.classList.add("on")}
   else{var cu=$("curtain");cu.style.background=(TH[r.id]||TH.free).side;
     cu.className="curtain";cu.style.opacity="1";cu.style.transform=toRect(card.getBoundingClientRect());cu.style.visibility="visible";
@@ -1990,7 +2341,7 @@ function dense(){var dt=$("dtext");if(!dt)return;dt.classList.remove("dense","de
   if(dt.scrollHeight>dt.clientHeight+1)dt.classList.add("dense");if(dt.scrollHeight>dt.clientHeight+1)dt.classList.add("dense2")}
 /* the curtain is a plain colour block: scaling it is cheap, so the zoom stays smooth whatever the page holds */
 function toRect(c){return"translate("+c.left+"px,"+c.top+"px) scale("+(c.width/innerWidth)+","+(c.height/innerHeight)+")"}
-function closeJob(){var d=$("detail"),card=$("strip").children[open+1];[].forEach.call(document.querySelectorAll(".wk video"),hush);open=-1;clearTimeout(curT);clearTimeout(wlitT);
+function closeJob(){var d=$("detail"),card=$("strip").children[open+HN];[].forEach.call(document.querySelectorAll(".wk video"),hush);open=-1;clearTimeout(curT);clearTimeout(wlitT);
   d.classList.remove("on");rLock(false);
   if(card&&!MQR.matches){var cu=$("curtain");cu.className="curtain";cu.style.transform="none";cu.style.opacity="1";cu.style.visibility="visible";
     curT=setTimeout(function(){cu.classList.add("go");cu.style.transform=toRect(card.getBoundingClientRect());
@@ -2091,12 +2442,47 @@ addEventListener("keydown",function(e){
   if(e.target&&e.target.tagName==="INPUT")return;
   var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d&&VERT&&open>=0)d=e.key==="ArrowDown"?1:e.key==="ArrowUp"?-1:0;if(d){if(e.key==="ArrowDown"||e.key==="ArrowUp")e.preventDefault();step(d)}});
 
-$("copy").onclick=function(){var b=this;function ok(t){b.textContent=t;setTimeout(function(){b.textContent="Sao chép"},1600)}
-  try{navigator.clipboard.writeText("thanhlam.nguyen@gmail.com").then(function(){ok("Đã chép")},function(){ok("Hãy chép tay")})}catch(e){ok("Hãy chép tay")}};
+[].forEach.call(document.querySelectorAll(".copy"),function(c){c.onclick=cp});function cp(){var b=this;function ok(t){b.textContent=t;setTimeout(function(){b.textContent="Sao chép"},1600)}
+  try{navigator.clipboard.writeText("thanhlam.nguyen@gmail.com").then(function(){ok("Đã chép")},function(){ok("Hãy chép tay")})}catch(e){ok("Hãy chép tay")}}
 addEventListener("resize",function(){place();if(open>=0){dense();sizeStrip()}});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place();if(open>=0){dense();sizeStrip()}});
 place();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+</script>
+<script>
+/* ===== Ngôn ngữ VI / EN: tiếng Việt là bản gốc trong trang, tiếng Anh tra từ bảng EN ===== */
+(function(){
+var EN={"Trải qua hơn 15 năm trong lĩnh vực Thiết kế và Sáng tạo, tôi đã chứng kiến và thích nghi với": "With more than 15 years in Design and Creativity, I have witnessed and adapted to", "ba giai đoạn chuyển đổi lớn": "three major transformations", "của ngành: từ thiết kế thủ công, kỷ nguyên máy tính và Internet đến sự bùng nổ của trí tuệ nhân tạo (AI). Mỗi bước chuyển mình đều mở ra những giới hạn mới, đồng thời giúp tôi không ngừng đổi mới tư duy và phương pháp sáng tạo.": "of the industry: from hand-made design, through the era of computers and the Internet, to the rise of artificial intelligence (AI). Each shift opened new frontiers and pushed me to keep renewing how I think and how I create.", "Với quan điểm": "With a", "lấy người dùng làm trọng tâm": "user-centred", ", tôi tin rằng thiết kế không chỉ là tạo ra những sản phẩm đẹp mắt, mà còn là": ", I believe design is not only about making beautiful things, but also", "nghệ thuật giải quyết vấn đề": "the art of solving problems", ", kết nối con người và tạo ra giá trị thực tiễn. Chính tư duy đó là nền tảng để tôi tự tin tiếp cận những thách thức mới, biến những mục tiêu táo bạo thành những giải pháp sáng tạo có giá trị.": ", connecting people and creating real value. That mindset is the foundation that lets me take on new challenges with confidence, turning bold goals into creative solutions that matter.", "Creative không chỉ là tạo ra hình ảnh đẹp mà là giải quyết bài toán kinh doanh thông qua trải nghiệm thương hiệu.": "Creative is not just about making beautiful images; it is about solving business problems through brand experience.", "Trưởng phòng Sáng tạo & Sản xuất, Scots English · 2024 đến nay": "Scots English · 2024 – present", "năm kinh nghiệm": "years of experience", "lĩnh vực": "disciplines", "thương hiệu": "brands", "Đọc Profile": "Read profile", "Sao chép": "Copy", "Đã chép": "Copied", "Hãy chép tay": "Please copy manually", "Giới thiệu": "Introduction", "Profile và liên hệ": "Profile and contact", "Về màn giới thiệu": "Back to introduction", "Vị trí trên timeline": "Position on timeline", "Nơi làm việc tiếp": "Next workplace", "Nơi làm việc trước": "Previous workplace", "Chi tiết nơi làm việc": "Workplace details", "– nay": "– present", "Trưởng phòng Sáng tạo & Sản xuất": "Head of Creative & Production", "Trưởng phòng Marketing Sản xuất": "Head of Marketing Production", "Giám đốc khắc họa phong cách": "Art Director", "Trưởng phòng thiết kế": "Head of Design", "Trợ giảng, chuyên gia Thực tế ảo": "Teaching Assistant, Virtual Reality Specialist", "Học viện Bưu chính Viễn thông": "Posts and Telecommunications Institute of Technology", "Tự do": "Freelance", "Freelance & dự án cá nhân": "Freelance & personal projects", "Tự do · Freelance & dự án cá nhân": "Freelance & personal projects", "Anh ngữ quốc tế": "International English", "cơ sở": "centres", "tỉnh thành": "provinces", "học viên": "students", "Khách sạn thuận ích": "Convenient hotels", "khách sạn": "hotels", "giải WTA châu Á": "WTA Asia awards", "thuộc": "member of", "Tiếp thị xã hội": "Social marketing", "Startup công nghệ": "Tech startup", "Ứng dụng AR": "AR apps", "ứng dụng": "apps", "Sao Khuê 2017": "Sao Khue Award 2017", "cơ sở đào tạo": "campuses", "thành lập Học viện": "institute founded", "Bệnh viện thẩm mỹ": "Cosmetic hospitals", "Phẫu thuật thẩm mỹ": "Cosmetic surgery", "3 nhãn hàng · 7 TVC": "3 brands · 7 TVCs", "môn học tự biên soạn": "self-written courses", "& ấn phẩm sự kiện": "& event materials", "trung tâm · đội media 12 người": "centres · 12-person media team", "Hotels trên toàn quốc": "Hotels nationwide", "studio quay chụp tự dựng": "self-built studio", "Top 10 Sao Khuê 2017": "Top 10 Sao Khue Award 2017", "Công việc & Trách nhiệm": "Work & Responsibilities", "Công việc, Trách nhiệm & Dự án": "Work, Responsibilities & Projects", "Dự án tiêu biểu": "Featured projects", "Hạng mục": "Categories", "Vai trò": "Roles", "Thông điệp": "Message", "Chương trình khuyến mại": "Promotions", "Giải thưởng": "Prizes", "Đang cập nhật": "Coming soon", "Tác phẩm của hạng mục này sẽ sớm có mặt.": "Work in this category will be added soon.", "Đang chờ nội dung": "Content coming soon", "Tác phẩm tiếp": "Next work", "Tác phẩm trước": "Previous work", "Vị trí tác phẩm": "Work position", "Về timeline": "Back to timeline", "Đóng, quay lại timeline": "Close, back to timeline", "← Quay lại": "← Back", "← Quay lại video": "← Back to video", "Mở": "Open", "Mở tài liệu ↗": "Open document ↗", "Xem lớn": "View large", "Xem toàn bộ dự án": "View the whole project", "Xem toàn bộ trang": "View the full page", "Xem trên YouTube": "Watch on YouTube", "Xem video toàn màn hình": "Watch video full screen", "Xem có tiếng": "Watch with sound", "Xem file PDF": "View PDF", "Kênh YouTube ↗": "YouTube channel ↗", "Bật tiếng": "Sound on", "Tắt tiếng": "Sound off", "Phát / tạm dừng": "Play / pause", "Tua video": "Seek video", "Toàn màn hình": "Full screen", "Phóng to": "Zoom in", "Thu nhỏ": "Zoom out", "Đóng": "Close", "Mật khẩu": "Password", "Nhập mật khẩu": "Enter password", "Nhập mật khẩu để xem tiếp.": "Enter the password to continue.", "Mật khẩu chưa đúng.": "Incorrect password.", "Trang chủ": "Home page", "Trang dịch vụ": "Service page", "Khác": "Others", "Các dự án khác": "Other projects", "Website & Lịch": "Website & Calendar", "Website trang chủ": "Website home page", "Website trang dịch vụ": "Website service page", "Logo dịch vụ 2022": "Service Logos 2022", "Hồ sơ năng lực 2022": "Company Profile 2022", "Hồ sơ năng lực 2026": "Company Profile 2026", "Thương hiệu & ấn phẩm": "Branding & print", "Nhiếp ảnh & Key visual": "Photography & key visuals", "Ứng dụng & AR": "Apps & AR", "Ngân hàng": "Banking", "Ngân hàng · Campuchia": "Banking · Cambodia", "Nội thất": "Interiors", "Giải trí": "Entertainment", "Bệnh viện Hồng Ngọc": "Hong Ngoc Hospital", "Đầm Sen Water Park": "Dam Sen Water Park", "Đầm Sen Water Park App": "Dam Sen Water Park App", "Tạp chí Quà · Viettel": "Qua Magazine · Viettel", "Tạp chí Quà · Viettel (2014)": "Qua Magazine · Viettel (2014)", "Nhiếp ảnh thời trang": "Fashion photography", "Nhiếp ảnh: khoảnh khắc": "Photography: moments", "Nhiếp ảnh: phong cảnh": "Photography: landscapes", "Quản lý sân bóng": "Football pitch booking", "Bích Thủy (Website)": "Bich Thuy (Website)", "Tapkids: thẻ, mô hình 3D & trò chơi": "Tapkids: cards, 3D models & games", "Golden Choice: các trang": "Golden Choice: pages", "Golden Choice: giao diện": "Golden Choice: interface", "Lịch Golden Choice 2019": "Golden Choice Calendar 2019", "Bộ ảnh Anh OK Em OK": "“Anh OK Em OK” photo series", "Chiến dịch OK 25 năm": "OK 25 Years campaign", "Bộ bài Kamasutra": "Kamasutra card deck", "Siêu Sinh Nhật 27 Năm": "27th Super Birthday", "Bậc Thầy Của Mọi Cuộc Chơi": "Master of Every Game", "Thăng Hoa Xúc Cảm Cùng Fiesta": "Elevate Your Senses with Fiesta", "Thăng Hoa Xúc Cảm": "Elevate Your Senses", "TVC Bậc Thầy Cuộc Chơi": "TVC Master of the Game", "TVC Thăng Hoa Xúc Cảm": "TVC Elevate Your Senses", "Chịu Thì Chịu, Không Chịu Thì Chịu": "Chịu Thì Chịu, Không Chịu Thì Chịu (music video)", "Game Bắn cá (UI)": "Fish shooting game (UI)", "Bộ môn Đồ họa Game, Game Design, Unity 3D": "Courses: Game Graphics, Game Design, Unity 3D", "Bộ nhận diện Scots English": "Scots English identity", "Bộ nhận diện Thu Cuc Beauty": "Thu Cuc Beauty identity", "Logo sản phẩm TC & TC Pro": "TC & TC Pro product logos", "Campaign hàng tháng (10)": "Monthly campaigns (10)", "Campaign hàng tháng (36)": "Monthly campaigns (36)", "Sự kiện (7)": "Events (7)", "Sự kiện TTNB & chi nhánh": "Internal & branch events", "Refresh nhận diện SOJO Hotels": "SOJO Hotels identity refresh", "Studio quay chụp": "Photo & video studio", "Website Hồng Ngọc": "Hong Ngoc website", "Website Hồng Ngọc: Bệnh viện Đa khoa · Thẩm mỹ": "Hong Ngoc website: General Hospital · Aesthetics", "Website Thu Cuc Beauty: trang chủ": "Thu Cuc Beauty website: home page", "Website Thu Cuc Beauty: trang dịch vụ": "Thu Cuc Beauty website: service page", "Thu Cuc Beauty Logo dịch vụ": "Thu Cuc Beauty Service Logos", "Scots English Logo & Ứng dụng": "Scots English Logo & Applications", "Xem toàn bộ Portfolio": "View full portfolio", "Lemongrass Skewers · Huế": "Lemongrass Skewers · Hue", "Logo · 480×160": "Logo · 480×160", "Thiết kế các sản phẩm sáng tạo theo yêu cầu và định hướng thương hiệu của các khách hàng.": "Designed creative work to each client's brief and brand direction.", "Tiếp nhận và phát triển ý tưởng sáng tạo thành các sản phẩm thiết kế phù hợp với định hướng thương hiệu và mục tiêu truyền thông của khách hàng.": "Took creative ideas and developed them into designs that fit each client's brand direction and communication goals.", "Thiết kế Key Visual, Campaign, Social Media, Banner, Brochure, POSM và các ấn phẩm truyền thông đa nền tảng.": "Designed key visuals, campaigns, social media, banners, brochures, POSM and multi-platform communication materials.", "Nghiên cứu xu hướng thiết kế, xây dựng concept và đề xuất giải pháp hình ảnh sáng tạo, có tính thẩm mỹ và khác biệt.": "Researched design trends, built concepts and proposed distinctive, aesthetically strong visual solutions.", "Phối hợp với Creative Director, Art Director, Content và Account để triển khai, hoàn thiện các dự án theo yêu cầu.": "Worked with Creative Directors, Art Directors, content and account teams to deliver and finish projects on brief.", "Tham gia nghiên cứu và biên soạn các môn học Đồ họa Game, Game Design; xây dựng và phát triển các dự án thực tế ảo.": "Researched and wrote the Game Graphics and Game Design courses; built and developed virtual reality projects.", "Nghiên cứu các chương trình lĩnh vực Multimedia nước ngoài và ứng dụng vào các môn học ở trường.": "Studied international Multimedia programmes and applied them to the institute's courses.", "Viết và phát triển các môn Đồ họa Game, Game Design, Unity 3D.": "Wrote and developed the Game Graphics, Game Design and Unity 3D courses.", "Tìm hiểu và phát triển 3D Stereoscopic, Leap Motion, tương tác bằng Unity 3D.": "Explored and developed 3D stereoscopic, Leap Motion and Unity 3D interaction.", "Xây dựng và phát triển đội ngũ; định hướng về công nghệ và nghệ thuật sáng tạo cho toàn bộ các dự án của công ty.": "Built and grew the team; set the technical and creative direction for all of the company's projects.", "Định hướng sáng tạo: Xây dựng tầm nhìn, ý tưởng và phong cách sáng tạo tổng thể cho toàn bộ các dự án.": "Creative direction: set the vision, ideas and overall creative style for every project.", "Định hướng và kiểm soát chất lượng hình ảnh, nhân vật, bối cảnh, animation, UI/UX và các yếu tố mỹ thuật trong các dự án.": "Directed and quality-checked visuals, characters, environments, animation, UI/UX and all art elements in each project.", "Xây dựng & phát triển kênh nội dung ẩm thực, phụ trách ý tưởng, định hướng hình ảnh và tổ chức sản xuất.": "Built and grew a food content channel, leading ideas, visual direction and production.", "Xây dựng, thiết lập và tối ưu hệ thống sản xuất Media toàn diện, bao gồm Studio quay phim, chụp ảnh và hậu kỳ.": "Built, set up and optimised a complete media production system, including a film and photo studio and post-production.", "Định hướng chiến lược nội dung và ngôn ngữ nghệ thuật cho toàn bộ sản phẩm truyền thông đa nền tảng (Facebook, YouTube, Pinterest, Flickr), đảm bảo tính nhất quán về hình ảnh và bản sắc thương hiệu.": "Set the content strategy and visual language for all multi-platform content (Facebook, YouTube, Pinterest, Flickr), keeping imagery and brand identity consistent.", "Phụ trách toàn bộ hình ảnh 3 nhãn hàng: New Choice, OK và Fiesta.": "In charge of all imagery for three brands: New Choice, OK and Fiesta.", "Chịu trách nhiệm định hướng mỹ thuật và quản lý hình ảnh thương hiệu của DKT International, Goldenchoice và 3 nhãn hàng trực thuộc (OK Condom, Fiesta Condom & Newchoice).": "Led art direction and brand image for DKT International, Goldenchoice and three brands (OK Condom, Fiesta Condom & Newchoice).", "Xây dựng concept sáng tạo, định hướng phong cách hình ảnh và trực tiếp phát triển Key Visual cho các chiến dịch truyền thông, marketing.": "Built creative concepts, set the visual style and personally developed key visuals for communication and marketing campaigns.", "Quản lý, điều phối Agency, Production House và các đối tác sản xuất; kiểm soát chất lượng và tiến độ triển khai dự án.": "Managed and coordinated agencies, production houses and partners; controlled project quality and timelines.", "Phụ trách toàn bộ hình ảnh và artwork cho hệ thống khách sạn SOJO.": "In charge of all imagery and artwork for the SOJO hotel chain.", "Xây dựng, quản lý và triển khai hệ thống nhận diện thương hiệu Tập đoàn và các đơn vị thành viên.": "Built, managed and rolled out the brand identity for the group and its member companies.", "Thiết kế, sản xuất các ấn phẩm, hình ảnh, video và vật phẩm trang trí phục vụ hoạt động Marketing, Truyền thông và nội bộ.": "Designed and produced print, imagery, video and decor for marketing, communications and internal use.", "Thiết kế các ấn phẩm quảng cáo trên nền tảng Digital và các ứng dụng thương hiệu.": "Designed digital advertising and brand applications.", "Giám sát, kiểm soát chất lượng sản phẩm thiết kế và media từ các nhà cung cấp, đối tác sản xuất.": "Supervised and quality-checked design and media work from suppliers and production partners.", "Hỗ trợ triển khai các hoạt động truyền thông, marketing và phát triển thương hiệu trên toàn hệ thống.": "Supported communication, marketing and brand-building activities across the whole chain.", "Chịu trách nhiệm định hướng sáng tạo, xây dựng hình ảnh thương hiệu nhất quán và tổ chức sản xuất nội dung quảng cáo, chiến dịch.": "Led creative direction, built a consistent brand image and ran production of advertising and campaign content.", "Xây dựng, quản lý và triển khai hệ thống nhận diện thương hiệu Bệnh viện Thẩm mỹ Thu Cúc.": "Built, managed and rolled out the brand identity of Thu Cuc Cosmetic Hospital.", "Chịu trách nhiệm sản xuất các nội dung quảng cáo trên nền tảng Digital (Tiền kỳ, Sản xuất, Hậu kỳ).": "Responsible for producing digital advertising content (pre-production, production, post-production).", "Sản xuất các ấn phẩm, hình ảnh, video và vật phẩm trang trí phục vụ hoạt động Marketing tại 2 bệnh viện, 2 Mega Beauty Center và 3 Clinic.": "Produced print, imagery, video and decor for marketing at 2 hospitals, 2 Mega Beauty Centers and 3 clinics.", "Chịu trách nhiệm định hướng sáng tạo và xây dựng hình ảnh nhất quán cho thương hiệu, chiến dịch và nội dung truyền thông trên nền tảng số và hơn 40 trung tâm.": "Leads creative direction and a consistent image for the brand, campaigns and communications across digital platforms and more than 40 centres.", "Xây dựng, quản lý và triển khai hệ thống nhận diện thương hiệu Hệ thống Anh Ngữ Scots English (40 trung tâm) và Steam Wonders (5 cơ sở Mầm non).": "Builds, manages and rolls out the brand identity of Scots English (40 centres) and Steam Wonders (5 preschools).", "Tham gia định hướng, thiết kế và triển khai không gian trung tâm, bao gồm nội thất, ngoại thất, biển bảng và trang trí.": "Helps direct, design and fit out centre spaces: interiors, exteriors, signage and decoration.", "Sản xuất các ấn phẩm, hình ảnh, video và vật phẩm trang trí phục vụ hoạt động Marketing tại các trung tâm.": "Produces print, imagery, video and decor for marketing at the centres.", "Dự án freelance về ứng dụng và website; nhiếp ảnh như một đam mê.": "Freelance app and website projects; photography as a passion.", "Nhận dự án freelance thiết kế UI-UX ứng dụng và website.": "Freelance UI-UX design for apps and websites.", "Chủ động thiết kế lại website để pitch, và theo đuổi nhiếp ảnh như một đam mê.": "Redesigned websites on my own initiative to pitch, and pursued photography as a passion.", "Ứng dụng học tiếng Anh cho trẻ bằng AR, Top 10 Sao Khuê 2017.": "An AR English-learning app for children, Top 10 Sao Khue Award 2017.", "Ứng dụng học tiếng Anh cho trẻ bằng AR, Top 10 Sao Khuê 2017. Vai trò: Head of Design, Art Direction, UI-UX, Packaging.": "An AR English-learning app for children, Top 10 Sao Khue Award 2017. Roles: Head of Design, Art Direction, UI-UX, Packaging.", "Portfolio Booklet 2015 và các ứng dụng AR, di động đã thực hiện cho Kohler, Vietcombank, Đầm Sen Water Park, ACLEDA Bank.": "Portfolio Booklet 2015 and the AR and mobile apps made for Kohler, Vietcombank, Dam Sen Water Park and ACLEDA Bank.", "Bộ portfolio năng lực Taplife 2015: quy trình Idea – Design – Build – Release – Statistics và các ứng dụng AR, di động làm cho khách hàng nội thất, ngân hàng, giải trí. Trực tiếp định hướng sáng tạo, giao diện, 3D và tương tác cho từng dự án.": "Taplife's 2015 capabilities portfolio: the Idea – Design – Build – Release – Statistics process and AR and mobile apps for interiors, banking and entertainment clients. I directly led the creative, interface, 3D and interaction for each project.", "Trang Tapkids trong Portfolio Booklet 2015: flash card mặt trước và sau, mô hình 3D, học viết chữ và ba trò chơi Pickit, Find Animal, Word Game.": "The Tapkids page in Portfolio Booklet 2015: flash card front and back, 3D models, handwriting practice and three games: Pickit, Find Animal, Word Game.", "Bao bì Tapkids: sau 6 tháng agency chưa làm được, tự thiết kế. Vai trò: Head of Design, Art Direction, Design.": "Tapkids packaging: after six months without a result from the agency, I designed it myself. Roles: Head of Design, Art Direction, Design.", "Các màn hình ứng dụng Tapkids Animal Island.": "Screens from the Tapkids Animal Island app.", "Bản đồ, định vị, đặt món, khu khủng long 3D": "Maps, location, food ordering, 3D dinosaur zone", "Quét catalogue xem video, mô hình 3D, đặt sản phẩm vào phòng": "Scan the catalogue to see videos and 3D models, and place products in your room", "Quét thẻ, tờ rơi xem video, lãi suất, chuyển tiền": "Scan cards and flyers to see videos, interest rates and transfers", "Ứng dụng AR hỗ trợ khách hàng giao dịch": "AR app that helps customers with transactions", "Mockup giao diện ứng dụng cho Vietcombank.": "App interface mockup for Vietcombank.", "Ứng dụng cho nhân viên kinh doanh bất động sản, thay ảnh render bằng góc nhìn 360 độ.": "An app for real-estate sales staff that replaces renders with 360-degree views.", "Freelance để pitch thiết kế lại website mỹ phẩm Bích Thủy.": "Freelance pitch to redesign the Bich Thuy cosmetics website.", "Freelance: thiết kế UI-UX ứng dụng vận tải có chức năng đặt xe.": "Freelance: UI-UX design for a transport app with ride booking.", "Freelance: thiết kế UI-UX ứng dụng đặt sân bóng cho chủ sân và người chơi.": "Freelance: UI-UX design for a football pitch booking app for owners and players.", "Chủ động thiết kế lại website Bệnh viện Đa khoa Hồng Ngọc và Thẩm mỹ Hồng Ngọc: cấu trúc nội dung, luồng đặt lịch khám và giao diện.": "Redesigned the Hong Ngoc General Hospital and Hong Ngoc Aesthetics websites on my own initiative: content structure, appointment booking flow and interface.", "Thiết kế website: cấu trúc nội dung, trải nghiệm và giao diện.": "Website design: content structure, experience and interface.", "Thiết kế giao diện ứng dụng và website: từ ý tưởng, luồng trải nghiệm đến màn hình hoàn chỉnh.": "App and website interface design: from idea and user flow to finished screens.", "Art Direction và nhiếp ảnh: thời trang, khoảnh khắc, phong cảnh.": "Art direction and photography: fashion, moments, landscapes.", "Nhiếp ảnh là đam mê; thời đại học thường đi để bắt từng khoảnh khắc.": "Photography is a passion; at university I often went out to capture moments.", "Phong cảnh và khoảnh khắc đời thường.": "Landscapes and everyday moments.", "Loạt ảnh thời trang.": "A fashion photo series.", "Art Direction và chụp ảnh.": "Art direction and photography.", "Poster ghép từ hàng nghìn ảnh chân dung.": "A poster made from thousands of portrait photos.", "Ấn phẩm, tạp chí và các dự án sáng tạo khác.": "Print, magazines and other creative projects.", "Art Director tạp chí nội bộ Quà cho Viettel (2014), 20.000 ấn bản mỗi tháng.": "Art Director of Viettel's in-house magazine Qua (2014), 20,000 copies a month.", "Tạp chí nội bộ của Viettel, 20.000 ấn bản mỗi tháng. Vai trò: Art Director, phát triển concept hình ảnh.": "Viettel's in-house magazine, 20,000 copies a month. Roles: Art Director, visual concept development.", "Bộ nhận diện thương hiệu thực hiện độc lập cho khách hàng.": "Brand identities created independently for clients.", "Bộ nhận diện cho RASA – liên minh Phẫu thuật Tạo hình & Tái tạo: biểu tượng từ những đường tròn đồng tâm được “cắt” như đường mổ, đồng thời gợi đường cong cơ thể. Brand guideline 29 trang, 2026.": "Identity for RASA, an alliance of plastic and reconstructive surgeons: a mark of concentric circles “cut” like an incision that also suggests the curves of the body. 29-page brand guideline, 2026.", "Website, landing page và lịch Golden Choice 2019.": "Website, landing page and Golden Choice 2019 calendar.", "Website Golden Choice đã chạy 7 năm và lỗi thời về công nghệ nên được xây dựng lại. Vai trò: Art Direction, UI-UX.": "The Golden Choice website had run for 7 years and was technically outdated, so it was rebuilt. Roles: Art Direction, UI-UX.", "Các màn hình giao diện của website Golden Choice.": "Interface screens of the Golden Choice website.", "Landing page giới thiệu chiến dịch lịch Golden Choice 2019 và thu thập dữ liệu khách hàng.": "Landing page introducing the Golden Choice 2019 calendar campaign and collecting customer data.", "Lịch Golden Choice 2019, thực hiện khi phụ trách hình ảnh nhãn hàng OK.": "Golden Choice 2019 calendar, made while I was in charge of the OK brand's imagery.", "Loạt ảnh quảng cáo cho chiến dịch “Anh OK Em OK”, lịch GC và các key visual 2019. Vai trò: Art Director.": "Advertising photos for the “Anh OK Em OK” campaign, the GC calendar and 2019 key visuals. Role: Art Director.", "Sản phẩm quà tặng của nhãn hàng OK.": "A gift product for the OK brand.", "“OK - USA Brand in Vietnam 25 years” làm mới hình ảnh thương hiệu, nhắm 3 nhóm tuổi: 18-25, 25-35 và trên 35.": "“OK - USA Brand in Vietnam 25 years” refreshed the brand image for three age groups: 18-25, 25-35 and over 35.", "Trang sản phẩm, tư vấn, tình yêu và giới tính của website.": "The website's product, advice, love and sexuality pages.", "Bộ sticker Zalo cho chiến dịch của OK.": "A Zalo sticker set for an OK campaign.", "Chờ bộ sticker Zalo.": "Zalo sticker set coming soon.", "Chờ nội dung New Choice Reminder.": "New Choice Reminder content coming soon.", "Chờ nội dung chiến dịch Fiesta.": "Fiesta campaign content coming soon.", "Chờ video TVC của OK.": "OK TVC video coming soon.", "Các chiến dịch của Fiesta.": "Fiesta campaigns.", "TVC Fiesta: Bậc Thầy Của Mọi Cuộc Chơi.": "Fiesta TVC: Master of Every Game.", "TVC Fiesta: Thăng Hoa Xúc Cảm.": "Fiesta TVC: Elevate Your Senses.", "TVC Fiesta, bản đầy đủ 2 phút 47 giây.": "Fiesta TVC, full version, 2 min 47 s.", "TVC Fiesta, bản đầy đủ 54 giây.": "Fiesta TVC, full version, 54 s.", "TVC của OK.": "OK TVC.", "MV Chịu Thì Chịu, Không Chịu Thì Chịu của New Choice.": "New Choice music video “Chịu Thì Chịu, Không Chịu Thì Chịu”.", "MV quảng cáo của New Choice cùng BB Trần, Hải Triều và Ngọc Phước, dài 5 phút 52 giây.": "New Choice advertising music video with BB Tran, Hai Trieu and Ngoc Phuoc, 5 min 52 s.", "Chiến lược thương hiệu Fiesta 2021: 37 trang.": "Fiesta brand strategy 2021: 37 pages.", "Bộ nhận diện thương hiệu Fiesta 2021: 33 trang.": "Fiesta brand identity 2021: 33 pages.", "Hệ thống thương hiệu OK 2021: 72 trang.": "OK brand system 2021: 72 pages.", "Hồ sơ hướng dẫn sử dụng thương hiệu SOJO Hotels 2021: 90 trang.": "SOJO Hotels brand guideline 2021: 90 pages.", "Chiến lược thương hiệu Fiesta: tinh thần “Festival”, nền tảng thương hiệu, định vị và phân tích đối thủ, chân dung khách hàng mục tiêu, brand persona, mục tiêu truyền thông và định hướng nội dung. 37 trang.": "Fiesta brand strategy: the “Festival” spirit, brand platform, positioning and competitor analysis, target customer profile, brand persona, communication goals and content direction. 37 pages.", "Bộ nhận diện Fiesta: logo, khoảng an toàn, cách dùng sai, màu sắc, hoạ tiết vòng tròn, phong cách hình ảnh, bao bì các dòng sản phẩm và POSM. 33 trang.": "Fiesta identity: logo, clear space, misuse, colours, circle pattern, imagery style, packaging for each product line and POSM. 33 pages.", "Hệ thống thương hiệu OK: giới thiệu, nền tảng thương hiệu (sứ mệnh, giá trị, tầm nhìn), định vị, chiến lược, các chiến dịch đã thực hiện, khái niệm logo, màu sắc, phông chữ, bao bì và POSM. 72 trang.": "OK brand system: introduction, brand platform (mission, values, vision), positioning, strategy, past campaigns, logo concept, colours, typefaces, packaging and POSM. 72 pages.", "Hồ sơ hướng dẫn sử dụng thương hiệu SOJO Hotels (phiên bản 7/2021): văn hoá thương hiệu, chân dung khách hàng, tầm nhìn, tuyên ngôn, tính cách và giọng văn thương hiệu, nguyên tắc đặt tên, logo thương hiệu và logo khách sạn thành viên. Hồ sơ đầy đủ 90 trang.": "SOJO Hotels brand guideline (July 2021): brand culture, customer profile, vision, manifesto, brand personality and tone of voice, naming rules, the brand logo and member hotel logos. Full document, 90 pages.", "Hệ thống nhận diện thương hiệu Thu Cuc Beauty 2022: logo, màu sắc, kiểu chữ, biểu tượng hoa cúc, biển hiệu, ấn phẩm văn phòng và đồng phục. 66 trang.": "Thu Cuc Beauty brand identity 2022: logo, colours, typography, the daisy symbol, signage, stationery and uniforms. 66 pages.", "Bộ logo dịch vụ cho Phẫu thuật thẩm mỹ & Clinics: tạo hình chữ T, phong cách, font chữ, khoảng cách an toàn, quy tắc sử dụng và hệ logo từng dịch vụ. 19 trang.": "Service logo system for Cosmetic Surgery & Clinics: the T shape, style, typeface, clear space, usage rules and a logo for each service. 19 pages.", "Hồ sơ năng lực Thu Cuc Beauty: tầm nhìn, cơ cấu tổ chức, ban lãnh đạo, đối tác, dịch vụ, hệ thống bệnh viện & phòng khám và chặng đường phát triển. 25 trang.": "Thu Cuc Beauty company profile: vision, organisation, leadership, partners, services, hospitals & clinics and company history. 25 pages.", "Thiết kế website Thu Cuc Beauty bản điện thoại: trang chủ với banner chiến dịch, dịch vụ nổi bật, chuyên gia và cảm nhận khách hàng. Rê chuột hoặc chạm để cuộn trang.": "Mobile design for the Thu Cuc Beauty website: a home page with campaign banners, featured services, experts and customer reviews. Hover or tap to scroll the page.", "Thiết kế website Thu Cuc Beauty bản điện thoại: trang dịch vụ chi tiết với quy trình, công nghệ, bảng giá và đặt lịch. Rê chuột hoặc chạm để cuộn trang.": "Mobile design for the Thu Cuc Beauty website: a detailed service page with process, technology, prices and booking. Hover or tap to scroll the page.", "TVC Thu Cuc Beauty mừng sinh nhật 27 năm, dài 3 phút 2 giây.": "Thu Cuc Beauty TVC for its 27th birthday, 3 min 2 s.", "TVC Siêu Sinh Nhật 27 năm Thu Cuc Beauty.": "Thu Cuc Beauty 27th Super Birthday TVC.", "Hệ thống nhận diện Logo & Ứng dụng Scots English: phông chữ Monda & Work Sans, logo, biểu tượng, bảng màu Dark Cerulean · Ocean Green, màu bổ trợ theo khoá học và ứng dụng thực tế. Hồ sơ đầy đủ 81 trang.": "Scots English Logo & Applications: Monda & Work Sans typefaces, logo, symbol, the Dark Cerulean · Ocean Green palette, supporting colours for each course and real-world applications. Full document, 81 pages.", "Hồ sơ năng lực Scots English kỷ niệm 10 năm: giới thiệu, cột mốc, tầm nhìn, sứ mệnh, triết lý giáo dục, văn hoá và giá trị cốt lõi, giải thưởng, ban lãnh đạo, đội ngũ và hệ thống gần 50 trung tâm tại 10 tỉnh thành. Video giới thiệu có tiếng; hồ sơ đầy đủ 22 trang.": "Scots English 10th-anniversary company profile: introduction, milestones, vision, mission, educational philosophy, culture and core values, awards, leadership, team and nearly 50 centres in 10 provinces. Intro video with sound; full document, 22 pages.", "Bộ nhận diện thương hiệu cho trường mầm non STEAM Wonders School: logo trên nền trắng, nền đỏ và trắng đen, hoạ tiết và pattern, màu Đỏ hồng Tulip cùng 5 màu bổ trợ cho S·T·E·A·M, phông DVN Fanu DisplayLucky; ứng dụng biển hiệu, brochure, đồng phục học sinh, giáo viên và nhân viên, balo, mũ, túi. Hồ sơ đầy đủ 18 trang.": "Brand identity for STEAM Wonders School preschool: logo on white, red and black-and-white, motifs and patterns, Tulip Pink with five supporting colours for S·T·E·A·M, the DVN Fanu DisplayLucky typeface; applied to signage, brochures, uniforms for pupils, teachers and staff, backpacks, caps and bags. Full document, 18 pages.", "Key visual các chiến dịch theo mùa và dịp lễ của Scots English, 2025 – 2026.": "Key visuals for Scots English seasonal and holiday campaigns, 2025 – 2026.", "TVC Scots English 2025, dài 45 giây.": "Scots English TVC 2025, 45 s.", "Công thức món Việt và món ngon châu Á, quay và dựng tại studio riêng của afoodvn. Mỗi video là một công thức trọn vẹn, có phụ đề tiếng Anh.": "Vietnamese and Asian recipes, filmed and edited in afoodvn's own studio. Each video is a complete recipe with English subtitles.", "Dòng video món chay thanh đạm, dễ làm, dành cho bữa ăn ngày rằm và người ăn chay.": "Light, easy vegetarian dishes for full-moon days and vegetarians.", "Món Low Carb cho người ăn kiêng và tập luyện: thay tinh bột bằng rau củ mà vẫn đủ vị.": "Low-carb dishes for dieters and athletes: vegetables replace starch without losing flavour.", "Món ăn tạo hình vui mắt cho bé, biến bữa cơm thành trò chơi để bé ăn ngon hơn.": "Playfully shaped food for kids that turns mealtime into a game.", "10 năm đồng hành cùng hơn 100.000 ước mơ trên hành trình chinh phục tiếng Anh và khai mở tiềm năng, Scots English gửi tặng những ưu đãi đặc biệt nhân dịp sinh nhật 10 tuổi như một lời tri ân tới ba mẹ và các bạn nhỏ đã tin tưởng lựa chọn Scots English suốt chặng đường qua.": "After 10 years alongside more than 100,000 dreams of mastering English and unlocking potential, Scots English offers special gifts for its 10th birthday as thanks to the parents and children who have trusted it along the way.", "Tháng 11 trở thành dịp đặc biệt để gửi lời tri ân đến những người thầy, người cô luôn tận tụy trên hành trình gieo mầm tri thức và chắp cánh ước mơ. Scots English gửi lời cảm ơn chân thành đến thầy cô và ba mẹ – những người luôn dành tâm huyết, tình yêu thương để vun đắp hành trình trưởng thành của hơn 100.000 học viên.": "November is a special time to thank the teachers who devote themselves to sowing knowledge and giving wings to dreams. Scots English sincerely thanks teachers and parents, who pour their heart and love into the growth of more than 100,000 students.", "Black Friday theo màu xanh Thu Cúc: con số −88% khối bạc và dải lụa xanh thay cho tông đen quen thuộc.": "Black Friday in Thu Cuc green: a silver −88% and green silk ribbons in place of the usual black.", "Chiến dịch Giáng sinh “Giáng sinh về – Học say mê”: giáo viên và học viên Scots English giữa cây thông, hộp quà và ông già Noel.": "Christmas campaign “Giáng sinh về – Học say mê”: Scots English teachers and students among the tree, gifts and Santa.", "Chiến dịch Ngày Nhà giáo 20/11: chữ viết tay “Ngàn lời Tri ân” cùng đội ngũ giáo viên và học viên trước toà nhà Scots English.": "Teachers' Day campaign (20 Nov): the handwritten “Ngàn lời Tri ân” with teachers and students in front of the Scots English building.", "Chiến dịch thương hiệu “Unlock the best in you”: cánh cửa mở ra những phiên bản tốt nhất của trẻ.": "Brand campaign “Unlock the best in you”: a door opening onto the best version of every child.", "Chương trình hè “Summer Around The World 2025”: học viên vòng quanh các biểu tượng thế giới.": "Summer programme “Summer Around The World 2025”: students travelling past world landmarks.", "Chữ viết tay “Hè sang” trên nền xanh mint trong trẻo; ưu đãi đặt trong những bong bóng nổi trên tay người mẫu.": "Handwritten “Hè sang” on clear mint green; offers placed in bubbles floating from the models' hands.", "Chữ vàng ánh kim và thỏi vàng chạm rồng cho năm Giáp Thìn, tông đỏ – xanh – vàng của Tết.": "Metallic gold type and a dragon-engraved gold bar for the Year of the Dragon, in Tet's red, green and gold.", "Con số 26 dựng khối 3D, phủ hoa văn bánh kem, quà và nến: sinh nhật thương hiệu thành một sân khấu.": "A 3D number 26 dressed in cake patterns, gifts and candles: the brand birthday as a stage.", "Cuộc thi TC Me cho khách hàng cũ dịp 26 năm (1996 – 2022): ảnh khách hàng xếp quanh gương mặt đại diện thành một bức tường kỷ niệm.": "The TC Me contest for returning customers at 26 years (1996 – 2022): customer photos arranged around the brand face as a wall of memories.", "Cây thông dựng từ chữ “Merry Green Xmas”, ưu đãi đặt trong những quả cầu tuyết.": "A tree built from the words “Merry Green Xmas”, with offers inside snow globes.", "Giáng sinh với lá thư ước nguyện, balo, gấu bông và mascot Scots English trên nền tuyết trắng.": "Christmas with wish letters, backpacks, teddy bears and the Scots English mascot on white snow.", "Giáng sinh “xanh”: xe tuần lộc đỏ, cây thông giấy và tuyết trắng, vẫn giữ đúng màu thương hiệu.": "A “green” Christmas: a red reindeer sleigh, paper trees and white snow, true to the brand colours.", "Key visual “Dare to Shine · Dare to Soar”: chữ S pha lê giữa không gian vũ trụ, sân khấu ánh sáng xanh.": "Key visual “Dare to Shine · Dare to Soar”: a crystal S in outer space on a blue-lit stage.", "Khung cửa tròn mang dáng biểu tượng Thu Cúc mở ra cảnh Tết: áo dài, hoa đào, đèn lồng và lì xì.": "A round window shaped like the Thu Cuc symbol opens onto Tet: ao dai, peach blossoms, lanterns and red envelopes.", "Không khí đại lễ 30/4 – 1/5: pháo hoa, hộp quà và vương miện hoa hậu, ưu đãi được trao như một món quà mừng lễ.": "The 30 April – 1 May holiday mood: fireworks, gift boxes and a beauty-queen crown, with offers given as a holiday gift.", "Kỷ niệm 10 năm với thông điệp “Unlock Gen α”: giáo viên, học viên và các thành phố có trung tâm Scots English.": "10th anniversary with the message “Unlock Gen α”: teachers, students and the cities with Scots English centres.", "Kỷ niệm 80 năm Quốc khánh 2/9/1945 – 2/9/2025 cùng gương mặt “Xệ Xệ - Em bé chất”.": "The 80th National Day (2/9/1945 – 2/9/2025) with the face of “Xệ Xệ - Em bé chất”.", "Mùa khai xuân với chim én, hoa đào và dải ruy băng thương hiệu quanh giáo viên, học viên.": "Spring opening with swallows, peach blossoms and brand ribbons around teachers and students.", "Mùng 8/3 và 27 năm thương hiệu: hai hoa hậu, vương miện và quyền trượng trong vòng sáng, con số 27 làm chữ ký.": "8 March and 27 years of the brand: two beauty queens, a crown and a sceptre in a ring of light, with 27 as the signature.", "Ngày 20/10 được đọc thành “Mua 2 tặng 10”: hai con số 3D xanh bóng làm điểm nhấn trên nền hồng pastel.": "20 October read as “Mua 2 tặng 10” (buy 2, get 10): two glossy green 3D numbers on pastel pink.", "Ngày Nhà giáo Việt Nam 20/11: giáo viên và học viên trong khung trái tim ánh xanh.": "Vietnamese Teachers' Day, 20 November: teachers and students inside a glowing blue heart.", "Ngôi sao xanh phát sáng trên hoa văn trống đồng cho mùa đại lễ 30/4, chữ serif trang trọng.": "A glowing green star over bronze-drum patterns for the 30 April holiday, in formal serif type.", "Ngôi sao đỏ – vàng của Quốc khánh 2/9 đi cùng chữ thư pháp “Tuần vàng”; bảng giá Ngực · Mí · Mũi rõ như một bảng vinh danh.": "The red-and-gold star of National Day (2 September) with the calligraphic “Tuần vàng”; the Breast · Eyelid · Nose prices laid out like an honour board.", "Phiên bản Black Friday riêng của Thu Cúc: thành phố đêm, chồng quà xanh và con số 6 lặp lại cho ngày thứ Sáu.": "Thu Cuc's own Black Friday: a city at night, stacks of green gifts and a repeated 6 for Friday.", "Ra mắt chương trình CK English (6–8 tuổi) và CK Phonics (3–6 tuổi): học tập toàn diện, trải nghiệm sáng tạo.": "Launch of CK English (ages 6–8) and CK Phonics (ages 3–6): all-round learning, creative experiences.", "Ra mắt dịch vụ kết hợp treo sa trễ và nâng ngực Ergonomic cùng Motiva (Mỹ): bố cục sân khấu, bác sĩ đứng hai bên.": "Launch of a combined breast lift and Ergonomic augmentation service with Motiva (USA): a stage layout with doctors on either side.", "Ra mắt nhan sắc mới của dàn sao Việt: mỗi gương mặt ghi kèm dịch vụ đã làm, biến KV thành một lời chứng thực.": "Vietnamese stars unveil their new looks: each face is labelled with the service done, turning the KV into a testimonial.", "Sinh nhật 10 năm: bánh kem, bóng bay và chữ 3D “Siêu sinh nhật · Ưu đãi lớn nhất 2026”.": "10th birthday: cake, balloons and the 3D words “Siêu sinh nhật · Ưu đãi lớn nhất 2026”.", "Sự kiện vinh danh đối tác kim cương cùng Sebbin (Pháp): chữ kim cương lấp lánh trên nền xanh đêm, bác sĩ và hoa hậu chung một khung hình.": "Diamond partner event with Sebbin (France): sparkling diamond type on night blue, doctors and beauty queens in one frame.", "Tiếp nối công thức số 3D của “Mua 2 tặng 10”, đổi thành 2/9 cho mùa Quốc khánh.": "Following the 3D numbers of “Mua 2 tặng 10”, switched to 2/9 for National Day.", "Trăng Trung thu thành vòng “tái sinh”: logo mũi tên tròn, ba gương mặt trong váy trắng trên nền mây.": "The Mid-Autumn moon becomes a ring of “rebirth”: a circular arrow logo and three faces in white dresses among clouds.", "Trước – sau xếp hai tầng: ba gương mặt sao Việt “lột xác”, ghi rõ dịch vụ đã thực hiện.": "Before and after in two rows: three Vietnamese stars transformed, each with the service named.", "Tết 2025: chữ S Scots English dựng khối 3D thành bậc thang, trẻ em và lì xì bay quanh.": "Tet 2025: the Scots English S built as 3D steps, with children and red envelopes flying around.", "Tết 2026 trong khung cửa sổ hoa văn: giáo viên bản ngữ và học viên trong áo dài, mai vàng và lì xì.": "Tet 2026 in a patterned window: native teachers and students in ao dai, yellow apricot blossoms and red envelopes.", "Valentine trong sắc mint, trái tim thủy tinh và hộp quà; chữ viết tay “Đẹp để yêu” pha đỏ và xanh.": "Valentine's in mint with glass hearts and gift boxes; the handwritten “Đẹp để yêu” in red and green.", "Đại tiệc vinh danh và ra mắt siêu dịch vụ mới cùng Motiva: ánh sáng sân khấu xanh – tím, chữ kim cương và dàn bác sĩ quốc tế.": "Gala and new service launch with Motiva: blue–purple stage light, diamond type and international doctors.", "Ưu đãi in trên ba bao lì xì đỏ – vàng; hai hoa hậu trong áo dài trước khung cửa hoa văn cung đình.": "Offers printed on three red-and-gold envelopes; two beauty queens in ao dai before a royal patterned doorway.", "Bánh canh tự làm, không cần máy": "Homemade thick noodles, no machine needed", "Bò hầm Rendang": "Beef Rendang", "Bò hầm thuốc bắc": "Herbal braised beef", "Bún riêu chay": "Vegetarian crab noodle soup", "Cháo nấm chay": "Vegetarian mushroom porridge", "Chè khoai môn bí đỏ": "Taro and pumpkin sweet soup", "Cuốn cá ngừ Low Carb": "Low-carb tuna rolls", "Cơm bọc trứng cút chiên giòn": "Crispy quail-egg rice balls", "Cơm chay hấp lá sen": "Vegetarian rice steamed in lotus leaf", "Cơm nước cốt dừa Mã Lai": "Malaysian coconut rice", "Cơm rang dưa bò Low Carb": "Low-carb pickled beef fried rice", "Cơm trứng Minion": "Minion egg rice", "Gà nướng chanh Low Carb": "Low-carb lime grilled chicken", "Gỏi bò Thái Lan": "Thai beef salad", "Heo quay chay giòn tan": "Crispy vegetarian roast pork", "Mỳ cải xanh hình ếch con": "Frog-shaped mustard green noodles", "Mỳ xào Lo Mein": "Lo Mein stir-fried noodles", "Mỳ xào tôm Low Carb": "Low-carb shrimp noodles", "Nem chay váng đậu": "Tofu skin spring rolls", "Nem lụi Huế & nước chấm": "Hue lemongrass skewers & dipping sauce", "Nước hầm xương gà": "Chicken bone broth", "Pizza súp lơ Low Carb": "Low-carb cauliflower pizza", "Pizza súp lơ xanh Low Carb": "Low-carb broccoli pizza", "Salad bò áp chảo Low Carb": "Low-carb seared beef salad", "Salad gà Low Carb": "Low-carb chicken salad", "Sườn chay xào chua ngọt": "Vegetarian sweet and sour ribs", "Sốt bò bằm Low Carb": "Low-carb minced beef sauce", "Trứng cuộn phô mai Low Carb": "Low-carb cheese egg roll", "Tôm nướng thảo mộc Low Carb": "Low-carb herb grilled shrimp", "Đậu bắp chiên giòn": "Crispy fried okra", "Đậu phụ hấp chanh leo": "Steamed tofu with passion fruit", "Ếch hầm hạt sen": "Frog stewed with lotus seeds", "Nem chay": "Vegetarian spring rolls", "Pate chay": "Vegetarian pâté", "Vegetarian Pâté": "Vegetarian Pâté", "Trải qua": "Over", "15 năm": "15 years", "trong lĩnh vực Sáng tạo, tôi đã chứng kiến và thích nghi với những bước chuyển mình lớn của ngành: từ thời kỳ thiết kế": "in the creative field, I have witnessed and adapted to the industry's great shifts: from the era of", "thủ công": "hand-made", ", cuộc cách mạng": " design, the", "máy tính": "computer", ", sự phát triển của": " revolution and the rise of the", "Internet": "Internet", "cho đến kỷ nguyên": "through to the age of", "AI": "AI", ". Mỗi bước chuyển mình của công nghệ đều mở ra những": ". Every technological shift opened up", "chân trời sáng tạo rộng lớn hơn": "wider creative horizons", ", giúp tôi không ngừng": ", pushing me to keep", "đổi mới tư duy": "renewing my thinking", ", mở rộng khả năng và vượt qua những giới hạn trong cách tiếp cận vấn đề.": ", broadening my skills and moving past the limits of how I approach problems.", "Xuyên suốt hành trình đó, tư duy": "Throughout that journey, a", "luôn là nền tảng định hình cách tôi tiếp cận mọi vấn đề sáng tạo. Tôi tin rằng thiết kế không chỉ là tạo ra những sản phẩm đẹp mắt, mà còn là": "mindset has always shaped how I approach every creative problem. I believe design is not only about making beautiful things, but also", ", kết nối con người và tạo ra": ", connecting people and creating", "giá trị thực tiễn": "real value", ". Chính tư duy đó giúp tôi tự tin tiếp cận những thách thức mới, chuyển hóa ý tưởng thành những": ". That mindset lets me take on new challenges with confidence, turning ideas into", "giải pháp sáng tạo": "creative solutions", "thiết thực và hiệu quả.": "that are practical and effective."};
+var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var LANG="vi";try{LANG=localStorage.getItem("ntl-lang")==="en"?"en":"vi"}catch(e){}
+function norm(t){return t.replace(/\s+/g," ").trim()}
+function trs(t){var k=norm(t),m;if(!k)return null;if(Object.prototype.hasOwnProperty.call(EN,k))return EN[k];
+  if(m=k.match(/^Tháng (\d{1,2})\/(\d{4})$/))return MON[m[1]-1]+" "+m[2];
+  if(m=k.match(/^Chọn hạng mục: (.+)$/))return "Choose category: "+m[1].split(" · ").map(function(x){var r=trs(x);return r==null?x:r}).join(" · ");
+  if(m=k.match(/^(.+), xem portfolio$/)){var a=trs(m[1]);return (a==null?m[1]:a)+", view portfolio"}
+  if(m=k.match(/^Banner Facebook cho chương trình (“[^”]+”)(.*)\.$/))return "Facebook banner for the "+m[1]+" campaign"+m[2]+".";
+  if(m=k.match(/^Xem toàn bộ (.+)$/)){var b=trs(m[1]);return "View full "+(b==null?m[1]:b)}
+  if(m=k.match(/^(\d{4}) · (.+)$/)){var c=trs(m[2]);return c==null?null:m[1]+" · "+c}
+  return null}
+var SKIP=".wkm,.wko,.wki,[data-notr],script,style",ATTR=["aria-label","title","placeholder","alt"];
+function tNode(n){var p=n.parentElement;if(!p||p.closest(SKIP))return;if(n.__vi==null)n.__vi=n.nodeValue;var src=n.__vi,v=src;
+  if(LANG==="en"){var r=trs(src);if(r!=null)v=src.match(/^\s*/)[0]+r+src.match(/\s*$/)[0]}
+  if(n.nodeValue!==v)n.nodeValue=v}
+function tAttr(e){if(e.closest("[data-notr]"))return;ATTR.forEach(function(a){if(!e.hasAttribute(a))return;e.__va=e.__va||{};if(e.__va[a]==null)e.__va[a]=e.getAttribute(a);var src=e.__va[a],v=src;if(LANG==="en"){var r=trs(src);if(r!=null)v=r}if(e.getAttribute(a)!==v)e.setAttribute(a,v)})}
+function walk(root){if(root.nodeType===3){tNode(root);return}if(root.nodeType!==1)return;if(root.matches&&root.matches("script,style"))return;
+  tAttr(root);var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())tNode(n);[].forEach.call(root.querySelectorAll("*"),tAttr)}
+var obs=new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="childList")[].forEach.call(m.addedNodes,walk);
+  else if(m.type==="characterData"){m.target.__vi=m.target.nodeValue;tNode(m.target)}
+  else if(m.type==="attributes"){var e=m.target;e.__va=e.__va||{};e.__va[m.attributeName]=e.getAttribute(m.attributeName);tAttr(e)}});obs.takeRecords()});
+function setLang(l,first){LANG=l;try{localStorage.setItem("ntl-lang",l)}catch(e){}document.documentElement.lang=l;
+  obs.disconnect();walk(document.body);if(!first||l==="en")document.title=l==="en"?"Nguyen Thanh Lam – Head of Creative & Production":document.__vt;
+  if(l==="en")obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+  [].forEach.call(document.querySelectorAll("#lang button"),function(b){var on=b.getAttribute("data-l")===l;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  if(!first)window.dispatchEvent(new Event("resize"))}
+document.__vt=document.title;
+[].forEach.call(document.querySelectorAll("#lang button"),function(b){b.onclick=function(e){e.stopPropagation();var l=b.getAttribute("data-l");if(l!==LANG)setLang(l)}});
+setLang(LANG,true);window.ntlLang=function(){return LANG};
+})();
 </script>
 </body>
 </html>
