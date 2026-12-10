@@ -1711,6 +1711,11 @@ html[lang=en] .detail.noside .dfoot::before{content:"Works"}
 .ptext p:first-child::first-letter{float:none!important;font:inherit!important;color:inherit!important;margin:0!important}
 .ptext strong{font-weight:700;color:var(--ink)}
 .ptext p,.ptext p:first-child{color:var(--ink)}
+/* key visuals always show the whole picture: no zoom on the current card */
+.detail.vert .wm img,.detail.vert .wk.cur .wm img,.detail.vert .wk:hover .wm img{transform:none!important;object-fit:contain!important;width:100%!important;height:100%!important}
+/* the language switch shows only on Intro and Profile */
+.lang{transition:opacity .35s var(--ease),visibility .35s}
+body:not(.langon) .lang,body:has(.detail.on) .lang{opacity:0;visibility:hidden;pointer-events:none}
 </style>
 </head>
 <body class="intro">
@@ -1819,8 +1824,6 @@ var W=[
 ["thucuc", "lgs/motion", "Logo dịch vụ 2022", "mov", "Bộ logo dịch vụ cho Phẫu thuật thẩm mỹ & Clinics: tạo hình chữ T, phong cách, font chữ, khoảng cách an toàn, quy tắc sử dụng và hệ logo từng dịch vụ. 19 trang.", "plg", "2022", "lgs/motion", "tclg"],
 ["thucuc", "cp/motion", "Hồ sơ năng lực 2022", "mov", "Hồ sơ năng lực Thu Cuc Beauty: tầm nhìn, cơ cấu tổ chức, ban lãnh đạo, đối tác, dịch vụ, hệ thống bệnh viện & phòng khám và chặng đường phát triển. 25 trang.", "cp", "2022", "cp/motion", "tccp"],
 ["thucuc", "tctvc/tvc", "Siêu Sinh Nhật 27 Năm", "mov", "TVC Thu Cuc Beauty mừng sinh nhật 27 năm, dài 3 phút 2 giây.", "tctvc", "2024", "tctvc/tvc", "", "tvc"],
-["thucuc", "web/home-01", "Trang chủ", "gl", "Thiết kế website Thu Cuc Beauty bản điện thoại: trang chủ với banner chiến dịch, dịch vụ nổi bật, chuyên gia và cảm nhận khách hàng. Rê chuột hoặc chạm để cuộn trang.", "tcweb1", "2022", "web/home-t", "tcwh"],
-["thucuc", "web/inner-01", "Trang dịch vụ", "gl", "Thiết kế website Thu Cuc Beauty bản điện thoại: trang dịch vụ chi tiết với quy trình, công nghệ, bảng giá và đặt lịch. Rê chuột hoặc chạm để cuộn trang.", "tcweb2", "2022", "web/inner-t", "tcwi"],
 ["thucuc", "tc-16", "30/4 – 1/5 Holiday Campaign 2024", "social", "Banner Facebook cho chương trình “Đại lễ Mũi · Mí · Ngực”.", "kv", "Tháng 4/2024"],
 ["thucuc", "tc-11", "Lunar New Year Opening Offers 2024", "social", "Banner Facebook cho chương trình “Khai sắc Rinh vàng”.", "kv", "Tháng 2/2024"],
 ["thucuc", "tc-10", "Christmas Campaign 2023", "social", "Banner Facebook cho chương trình “Green Xmas”.", "kv", "Tháng 12/2023"],
@@ -1844,7 +1847,7 @@ var W=[
 ["thucuc", "tc-13", "Aesthetic Gala & Diamond Partner Appreciation Event", "social", "Banner Facebook cho chương trình “Đại tiệc Thẩm mỹ” (Big Event).", "kv", "Tháng 5/2022"],
 ["thucuc", "tc-14", "Summer Sale Campaign 2022", "social", "Banner Facebook cho chương trình “Hè sang, Sale ngập tràn”.", "kv", "Tháng 5/2022"],
 ["thucuc", "tc-12", "30/4 – 1/5 Holiday Campaign 2022", "social", "Banner Facebook cho chương trình “Siêu ưu đãi mừng Đại lễ”.", "kv", "Tháng 4/2022"],
-["dkt","todo/fi-camp","Fiesta Campaigns","todo","Chờ nội dung chiến dịch Fiesta.","ficamp"],
+
 ["dkt","fitvc/batthay","Bậc Thầy Của Mọi Cuộc Chơi","mov","TVC Fiesta, bản đầy đủ 2 phút 47 giây.","fitvc1","","fitvc/batthay","","tvc"],
 ["dkt","fitvc/thanghoa","Thăng Hoa Xúc Cảm Cùng Fiesta","mov","TVC Fiesta, bản đầy đủ 54 giây.","fitvc2","","fitvc/thanghoa","","tvc"],
 ["dkt","todo/ok-zalo","OK Sticker Zalo","todo","Chờ bộ sticker Zalo.","okzalo"],
@@ -1907,13 +1910,13 @@ var INFO={
  ptit:{tag:"",head:"",stats:[["02","cơ sở đào tạo"],["1997","thành lập Học viện"]]},
  rh:{tag:"Global",head:"Creative Agency",stats:[]}};
 /* named bodies of work inside a workplace */
-var P={tap:[["tk","Tapkids AR Flash Card","Ứng dụng học tiếng Anh cho trẻ bằng AR, Top 10 Sao Khuê 2017.",""],["oth","Các dự án khác","Portfolio Booklet 2015 và các ứng dụng AR, di động đã thực hiện cho Kohler, Vietcombank, Đầm Sen Water Park, ACLEDA Bank.",""]],tnh:[["bg","Brand Guideline","Hồ sơ hướng dẫn sử dụng thương hiệu SOJO Hotels 2021: 90 trang.","gl"]],dkt:[["fist","Brand Strategist","Chiến lược thương hiệu Fiesta 2021: 37 trang.","gl","Fiesta Condom"],["fibg","Brand Guideline","Bộ nhận diện thương hiệu Fiesta 2021: 33 trang.","gl","Fiesta Condom"],["ficamp","Campaigns","Các chiến dịch của Fiesta.","","Fiesta Condom"],["fitvc1","TVC Bậc Thầy Cuộc Chơi","TVC Fiesta: Bậc Thầy Của Mọi Cuộc Chơi.","","Fiesta Condom","Khác"],["fitvc2","TVC Thăng Hoa Xúc Cảm","TVC Fiesta: Thăng Hoa Xúc Cảm.","","Fiesta Condom","Khác"],
+var P={tap:[["tk","Tapkids AR Flash Card","Ứng dụng học tiếng Anh cho trẻ bằng AR, Top 10 Sao Khuê 2017.",""],["oth","Các dự án khác","Portfolio Booklet 2015 và các ứng dụng AR, di động đã thực hiện cho Kohler, Vietcombank, Đầm Sen Water Park, ACLEDA Bank.",""]],tnh:[["bg","Brand Guideline","Hồ sơ hướng dẫn sử dụng thương hiệu SOJO Hotels 2021: 90 trang.","gl"]],dkt:[["fist","Brand Strategist","Chiến lược thương hiệu Fiesta 2021: 37 trang.","gl","Fiesta Condom"],["fibg","Brand Guideline","Bộ nhận diện thương hiệu Fiesta 2021: 33 trang.","gl","Fiesta Condom"],["fitvc1","TVC Bậc Thầy Cuộc Chơi","TVC Fiesta: Bậc Thầy Của Mọi Cuộc Chơi.","","Fiesta Condom"],["fitvc2","TVC Thăng Hoa Xúc Cảm","TVC Fiesta: Thăng Hoa Xúc Cảm.","","Fiesta Condom"],
     ["okbg","Brand Guideline","Hệ thống thương hiệu OK 2021: 72 trang.","gl","OK Condom"],["okzalo","Campaign OK sticker Zalo","Bộ sticker Zalo cho chiến dịch của OK.","","OK Condom"],["oktvc","TVC","TVC của OK.","","OK Condom","Khác"],["okanh","Bộ ảnh Anh OK Em OK","Bộ ảnh quảng cáo Anh OK Em OK.","","OK Condom","Khác"],["okbai","Bộ bài Kamasutra","Bộ bài Kamasutra, quà tặng của nhãn hàng OK.","","OK Condom","Khác"],["ok25","Chiến dịch OK 25 năm","Chiến dịch OK 25 năm.","","OK Condom","Khác"],
     ["ncmv","TVC Music","MV Chịu Thì Chịu, Không Chịu Thì Chịu của New Choice.","","New Choice"],["ncrem","New Choice Reminder","New Choice Reminder.","","New Choice"],
     ["gcx","Website & Lịch","Website, landing page và lịch Golden Choice 2019.","","Golden Choice"]],
   scots:[["kv","Campaign Key Visuals","Key visual các chiến dịch theo mùa và dịp lễ của Scots English, 2025 – 2026.","","Scots English"],["cp","Company Profile","Hồ sơ năng lực Scots English 2026 kèm video giới thiệu: 22 trang.","gl","Scots English"],["bg","Brand Guideline","Hồ sơ hướng dẫn nhận diện Logo & Ứng dụng Scots English 2025: 81 trang.","gl","Scots English"],["sctvc","TVC","TVC Scots English 2025: Unlock the Best in You.","","Scots English"],["swbg","Brand Guideline","Bộ nhận diện thương hiệu trường mầm non Steam Wonders School trong hệ thống Scots English: 18 trang.","gl","Steam Wonders"]],
   thucuc:[["kv","Campaign Key Visuals","Hệ thống key visual cho các chiến dịch khuyến mãi theo mùa và dịp lễ. Từ key visual chủ đạo, phát triển và đồng bộ các ấn phẩm truyền thông cho toàn bộ nền tảng trực tuyến và ngoại tuyến, bao gồm landing page, video chiến dịch tổng thể, standee tại các chi nhánh cùng những hạng mục liên quan."],["cp","Company Profile","Hồ sơ năng lực Thu Cuc Beauty 2022: 25 trang.","gl"],["bg","Brand Guideline","Hệ thống nhận diện thương hiệu Thu Cuc Beauty 2022: 66 trang.","gl"],["plg","Product Logo System","Hệ thống logo cho các dòng dịch vụ của Thu Cuc Beauty 2022: 19 trang.","gl"],
-  ["tctvc","TVC","TVC Siêu Sinh Nhật 27 năm Thu Cuc Beauty.",""],["tcweb1","Website trang chủ","Website Thu Cuc Beauty trên điện thoại: trang chủ.","gl","","Khác"],["tcweb2","Website trang dịch vụ","Website Thu Cuc Beauty trên điện thoại: trang dịch vụ.","gl","","Khác"]]};
+  ["tctvc","TVC","TVC Siêu Sinh Nhật 27 năm Thu Cuc Beauty.",""]]};
 /* afoodvn: videos stay on YouTube; on a host that allows YouTube they play in place, otherwise they open on YouTube */
 P.afood=[["vn","AfoodVN","Công thức món Việt và món ngon châu Á, quay và dựng tại studio riêng của afoodvn. Mỗi video là một công thức trọn vẹn, có phụ đề tiếng Anh.","yt"],
   ["chay","AfoodChay","Dòng video món chay thanh đạm, dễ làm, dành cho bữa ăn ngày rằm và người ăn chay.","yt"],
@@ -2091,7 +2094,7 @@ function place(){
   [].forEach.call(it,function(s,i){s.classList.toggle("cur",i===xi);if(i!==xi)s.classList.remove("lit")});
   clearTimeout(litT);litT=setTimeout(function(){it[xi].classList.add("lit")},420);
   var r=R[xi-HN];$("fill").style.width=(xi/(N-1)*100)+"%";
-  $("rl").innerHTML=xi>=HN?'<b>'+esc(r.y)+'</b>'+(r.y2?'<small>'+esc(r.y2)+'</small>':''):'<b>'+(xi?'Profile':'Intro')+'</b>';
+  document.body.classList.toggle("langon",xi<HN);$("rl").innerHTML=xi>=HN?'<b>'+esc(r.y)+'</b>'+(r.y2?'<small>'+esc(r.y2)+'</small>':''):'<b>'+(xi?'Profile':'Intro')+'</b>';
   var rl=$("rail");rl.classList.add("moving");clearTimeout(railT);railT=setTimeout(function(){rl.classList.remove("moving")},1400);
   $("rc").textContent=pad(xi)+" / "+pad(N-1);
   arrows();
