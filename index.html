@@ -1716,6 +1716,9 @@ html[lang=en] .detail.noside .dfoot::before{content:"Works"}
 /* the language switch shows only on Intro and Profile */
 .lang{transition:opacity .35s var(--ease),visibility .35s}
 body:not(.langon) .lang,body:has(.detail.on) .lang{opacity:0;visibility:hidden;pointer-events:none}
+.detail.single .wk.bleed.bt1 .wn{-webkit-line-clamp:2}
+.detail.single .wk.bleed.bt2 .wn{display:none}
+.detail.single .wk.bleed .wm>img,.detail.single .wk.bleed .wm>video{object-fit:cover}
 </style>
 </head>
 <body class="intro">
@@ -2247,7 +2250,13 @@ function sizeStrip(){var s=$("wstrip"),tr=$("wtrack");if(!L.length||!tr.children
   /* a single landscape piece on a phone runs edge to edge of the screen */
   $("detail").classList.toggle("bleedon",bleed);
   if(bleed){var m0=tr.children[0].querySelector(".wm"),g=s.closest(".dgal").getBoundingClientRect(),x0=s.getBoundingClientRect().left+parseFloat(cs.paddingLeft)-g.left;
-    m0.style.marginLeft=(-x0)+"px";m0.style.width=g.width+"px";m0.style.height=Math.round(g.width/(PLIST[L[0][1]]?Math.max(ar0,innerHeight<720?2.8:2.2):ar0))+"px";place2(true);return}
+    m0.style.marginLeft=(-x0)+"px";m0.style.width=g.width+"px";m0.style.height=Math.round(g.width/(PLIST[L[0][1]]?Math.max(ar0,innerHeight<720?2.8:2.2):ar0))+"px";
+  /* phone, one work: the words and the button must stay on screen; the description shortens first, then the picture gives a little height */
+  if(bleed&&tr.children[0]){var cb=tr.children[0],mb=cb.querySelector(".wm");cb.classList.remove("bt1","bt2");if(mb)mb.style.removeProperty("max-height");
+    var nd=function(){var b=0;[].forEach.call(cb.children,function(e){if(e.offsetParent===cb)b=Math.max(b,e.offsetTop+e.offsetHeight)});return b+cb.offsetTop+6};
+    if(nd()>H)cb.classList.add("bt1");if(nd()>H)cb.classList.add("bt2");
+    if(mb&&nd()>H){var h0=mb.offsetHeight,nh2=Math.max(h0*.55,h0-(nd()-H));mb.style.height=Math.round(nh2)+"px"}}
+    place2(true);return}
   if(tr.children[0]&&tr.children[0].querySelector(".wm"))tr.children[0].querySelector(".wm").style.marginLeft="";
   if(wide){mh=H-120;maxW=Wd}else if(L.length===1&&!mob){mh=H;maxW=Math.max(240,Wd-Math.min(470,Wd*.46))}else if(L.length===1){maxW=Wd*.94}
   var mm=mob&&L.length>1;if(mm)maxW=Wd*.9;
@@ -2257,9 +2266,16 @@ function sizeStrip(){var s=$("wstrip"),tr=$("wtrack");if(!L.length||!tr.children
     m.style.width=Math.round(w)+"px";m.style.height=Math.round(w/ar)+"px"});
   /* a single wide piece: its words must stay on screen, so the picture yields whatever the words need */
   if(wide||(L.length===1&&!mob)){var c0=tr.children[0],m0=c0&&c0.querySelector(".wm");
-    for(var it=0;m0&&it<4;it++){var ov=c0.offsetHeight-H+2;if(ov<=0)break;var ar1=m0.offsetWidth/m0.offsetHeight,nh=Math.max(140,m0.offsetHeight-ov);m0.style.height=Math.round(nh)+"px";m0.style.width=Math.round(nh*ar1)+"px"}}
+    var need=function(){var b=c0.offsetHeight;[].forEach.call(c0.children,function(e){if(e.offsetParent===c0||e.offsetParent===c0.offsetParent)b=Math.max(b,(e.offsetParent===c0?0:-c0.offsetTop)+e.offsetTop+e.offsetHeight)});return b};
+    for(var it=0;m0&&it<8;it++){var ov=need()-H+4;if(ov<=0)break;var ar1=m0.offsetWidth/m0.offsetHeight,nh=Math.max(140,m0.offsetHeight-ov);m0.style.height=Math.round(nh)+"px";m0.style.width=Math.round(nh*ar1)+"px"}}
+  /* any card in a row: when its words would drop below the frame, the picture gives up the height they need */
+  if(!VERT&&L.length>1)[].forEach.call(tr.children,function(c){fitCard(c,H)});
   place2(true)}
+function fitCard(c,H){var m=c.querySelector(".wm");if(!m||!m.offsetHeight)return;
+  for(var it=0;it<6;it++){var b=0;[].forEach.call(c.children,function(e){if(e.offsetParent===c)b=Math.max(b,e.offsetTop+e.offsetHeight)});var ov=c.offsetTop+b-H+6;if(ov<=0)break;
+    var ar2=m.offsetWidth/m.offsetHeight,nh=Math.max(120,m.offsetHeight-ov);m.style.height=Math.round(nh)+"px";m.style.width=Math.round(nh*ar2)+"px"}}
 function place2(instant){var s=$("wstrip"),tr=$("wtrack"),c=tr.children,cur=c[gi];if(!cur||!L.length)return;
+  if(!VERT&&L.length>1){fitCard(cur,s.clientHeight);setTimeout(function(){fitCard(cur,s.clientHeight)},120);setTimeout(function(){fitCard(cur,s.clientHeight)},900)}
   if(VERT){var vh=s.clientHeight,lst=c[c.length-1],my=Math.max(0,lst.offsetTop+lst.offsetHeight-vh),y=MQ.matches?cur.offsetTop:Math.min(my,Math.max(0,cur.offsetTop-(vh-cur.offsetHeight)/2));
     if(instant)tr.style.transition="none";tr.style.transform="translateY("+(-y)+"px)";if(instant){void tr.offsetWidth;tr.style.transition=""}return}
   var cs=getComputedStyle(s),vw=s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),last=c[c.length-1],
