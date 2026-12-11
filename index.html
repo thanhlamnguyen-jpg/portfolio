@@ -1755,6 +1755,16 @@ body:not(.langon) .lang,body:has(.detail.on) .lang{opacity:0;visibility:hidden;p
 .detail.single .wk.wide.wside .wh .wt,.detail.single .wk.wide.wside .wt{font-size:clamp(26px,2.4vw,44px)}
 .wn .ds{display:none}.msd .wn .dl{display:none}.msd .wn .ds{display:inline}
 @media (max-width:760px) and (max-height:800px){.detail.bleedon .dlogo{--plH:30px;margin-bottom:6px}.detail.bleedon .dgal{padding-bottom:6px}}
+.tvvol{position:absolute;right:112px;bottom:12px;z-index:4;height:44px;width:104px;padding:0 14px;display:flex;align-items:center;background:rgba(0,0,0,.45);border-radius:22px;opacity:0;transition:opacity .3s;cursor:pointer}
+.wk.cur .tvvol,.wm:hover .tvvol{opacity:1}
+.tvvol input{-webkit-appearance:none;appearance:none;width:100%;height:4px;margin:0;border-radius:2px;background:linear-gradient(90deg,#fff var(--vp,100%),rgba(255,255,255,.3) var(--vp,100%));cursor:pointer}
+.tvvol input::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.tvvol input::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff;border:0}
+.tvvol input:focus-visible{outline:2px solid #fff;outline-offset:6px}
+.wm:has(.tvvol) .tvbar{right:228px}
+@media (hover:none){.tvvol{display:none}.wm:has(.tvvol) .tvbar{right:118px}}
+.wv .wplay{right:auto;bottom:auto;left:50%;top:50%;translate:-50% -50%}
+.wa:empty{display:none}
 </style>
 </head>
 <body class="intro">
@@ -2192,15 +2202,16 @@ function label(w){if(YT)return"Video";if(w[8]&&DOCS[w[8]]&&DOCS[w[8]].kd)return(
 var PDFI='<svg class="pdi" viewBox="0 0 16 18" aria-hidden="true"><path d="M3 1.5h6.5L13.5 5.5v10a1 1 0 0 1-1 1h-9.5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1z"/><path d="M9.5 1.5v4h4"/><text x="7.6" y="13.6" text-anchor="middle">PDF</text></svg>';
 function isPdf(w){var t=kind(w);return t==="doc"||t==="rasa"||(t==="mov"&&!!w[8])}
 var LOCK='<svg class="lki" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7.5" rx="1"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6"/></svg>';
+function ytSharp(im,err){var q=["maxresdefault","sddefault","hqdefault"],c=q.indexOf((im.src.match(/\/([a-z]+default)\.jpg/)||[])[1]);if(err||im.naturalWidth<=120){if(c>=0&&c<q.length-1)im.src="https://i.ytimg.com/vi/"+im.dataset.yt+"/"+q[c+1]+".jpg";else if(err)im.remove()}}
 function act(w){if(w[3]==="todo")return"";var t=kind(w),lk=function(k){return PDFI};
-  if(t==="yt")return"Xem trên YouTube";if(t==="mov")return w[8]?lk(w[8])+"Xem file PDF":w[9]==="tvc"?"Xem có tiếng":"Toàn màn hình";if(t==="web"||t==="site")return"Xem toàn bộ trang";
+  if(t==="yt")return"Xem trên YouTube";if(t==="mov")return w[8]?lk(w[8])+"Xem file PDF":w[9]==="tvc"?"":"Toàn màn hình";if(t==="web"||t==="site")return"Xem toàn bộ trang";
   if(t==="doc")return lk(w[8])+"Xem file PDF";if(t==="rasa")return lk("rasa")+"Xem file PDF";return"Xem lớn"}
 function media(w,k){var t=kind(w);
-  if(t==="mov")return'<video src="img/'+w[1]+'.mp4" poster="img/'+w[1]+'.jpg" muted'+(w[9]==='tvc'||w[8]&&DOCS[w[8]].once?'':' loop')+(w[9]==='tvc'?' data-tvc="1"':'')+' playsinline preload="metadata" aria-label="'+esc(w[2])+'"></video>'+(w[9]==='tvc'||w[8]&&DOCS[w[8]].snd?'<button type="button" class="wsnd" aria-label="Bật tiếng" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="spk" d="M2 6h2.5L8 3v10L4.5 10H2z"/><path class="off" d="M11 6l4 4M15 6l-4 4"/><path class="on" d="M11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9"/></svg></button>':'')+(w[9]==='tvc'?'<button type="button" class="tvpp" aria-label="Phát / tạm dừng"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z"/><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button><div class="tvbar"><span class="tvt">0:00</span><div class="tvr" role="slider" aria-label="Tua video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i class="tvb"></i><i class="tvf"></i><i class="tvk"></i></div><span class="tvd">0:00</span></div>':'')+'<button type="button" class="wfs" aria-label="Xem video toàn màn hình"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>';
+  if(t==="mov")return'<video src="img/'+w[1]+'.mp4" poster="img/'+w[1]+'.jpg" muted'+(w[9]==='tvc'||w[8]&&DOCS[w[8]].once?'':' loop')+(w[9]==='tvc'?' data-tvc="1"':'')+' playsinline preload="metadata" aria-label="'+esc(w[2])+'"></video>'+(w[9]==='tvc'||w[8]&&DOCS[w[8]].snd?'<button type="button" class="wsnd" aria-label="Bật tiếng" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="spk" d="M2 6h2.5L8 3v10L4.5 10H2z"/><path class="off" d="M11 6l4 4M15 6l-4 4"/><path class="on" d="M11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9"/></svg></button>':'')+(w[9]==='tvc'?'<label class="tvvol" title="Âm lượng"><input type="range" min="0" max="1" step="0.05" value="1" aria-label="Âm lượng"></label>':'')+(w[9]==='tvc'?'<button type="button" class="tvpp" aria-label="Phát / tạm dừng"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z"/><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button><div class="tvbar"><span class="tvt">0:00</span><div class="tvr" role="slider" aria-label="Tua video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i class="tvb"></i><i class="tvf"></i><i class="tvk"></i></div><span class="tvd">0:00</span></div>':'')+'<button type="button" class="wfs" aria-label="Xem video toàn màn hình"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>';
   if(t==="todo")return'<div class="wfv"><i class="wfp" aria-hidden="true"></i><b>Đang chờ nội dung</b><span>'+esc(w[2])+'</span></div>';
   if(t==="doc"&&DOCS[w[8]].vid)return'<div class="wfv"><i class="wfp" aria-hidden="true"></i><b>Video demo</b><span>1920 × 1080 · MP4 · chạy lặp</span><small>'+esc(DOCS[w[8]].label)+'</small></div>';
   if(t==="doc"||t==="web")return glHTML(w[8]);if(t==="rasa")return glHTML("rasa");
-  if(t==="yt")return'<a class="wv" href="https://www.youtube.com/watch?v='+w[8]+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+w[8]+'/mqdefault.jpg" alt="" onerror="this.remove()"><b>'+pad(k+1)+'</b><span class="wvt"><small>'+esc(w[4])+'</small>'+esc(w[2])+'</span><i class="wplay" aria-hidden="true"></i></a>';
+  if(t==="yt")return'<a class="wv" href="https://www.youtube.com/watch?v='+w[8]+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+w[8]+'/maxresdefault.jpg" alt="'+esc(w[2])+'" data-yt="'+w[8]+'" onload="ytSharp(this)" onerror="ytSharp(this,1)"><i class="wplay" aria-hidden="true"></i></a>';
   return'<img src="img/'+w[1]+'.jpg" alt="'+esc(w[2])+'" loading="'+(k<4?"eager":"lazy")+'" decoding="async">'}
 /* ===== VAI TRÒ trong từng tác phẩm — sửa ở đây =====
    ROLE_NAMES: viết tắt → tên đầy đủ.
@@ -2263,6 +2274,9 @@ function buildStrip(){var tr=$("wtrack");tr.className="wtrack";tr.style.transiti
     c.onclick=function(e){if(dragged){e.preventDefault();return}if(k!==gi){e.preventDefault();show(k);return}openWork(k,e)};
     c.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();if(k!==gi)show(k);else openWork(k,e)}};
     var fs=c.querySelector(".wfs");if(fs)fs.onclick=function(e){e.stopPropagation();goFull(c.querySelector("video"),!!c.querySelector(".wsnd"))};
+    var vl=c.querySelector(".tvvol input");if(vl){var vv=c.querySelector("video");["pointerdown","click","touchstart","keydown"].forEach(function(ev){vl.addEventListener(ev,function(e){e.stopPropagation()})});
+      vl.oninput=function(){var x=+vl.value,sb=c.querySelector(".wsnd");vv.volume=x;vv.muted=x===0;if(x>0)vv._heard=1;vl.style.setProperty("--vp",(x*100)+"%");if(sb){sb.classList.toggle("on",x>0);sb.setAttribute("aria-pressed",x>0);sb.setAttribute("aria-label",x>0?"Tắt tiếng":"Bật tiếng")}};
+      var vsy=function(){var x=vv.muted?0:vv.volume;vl.value=x;vl.style.setProperty("--vp",(x*100)+"%")};vv.addEventListener("volumechange",vsy);vsy()}
     var sn=c.querySelector(".wsnd");if(sn)sn.onclick=function(e){e.stopPropagation();var v=c.querySelector("video");if(!v)return;var on=v.muted;if(on)v.currentTime=0;v.muted=!on;sn.classList.toggle("on",on);sn.setAttribute("aria-pressed",on);sn.setAttribute("aria-label",on?"Tắt tiếng":"Bật tiếng");try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(er){}};
     var v=c.querySelector("video");if(v){c.onmouseenter=function(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})};c.onmouseleave=function(){if(k!==gi)v.pause()}}
     tr.appendChild(c)});
