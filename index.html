@@ -1742,6 +1742,14 @@ body:not(.langon) .lang,body:has(.detail.on) .lang{opacity:0;visibility:hidden;p
 @media (prefers-reduced-motion:reduce){.st.uz::after{animation:none;display:none}.st .uzl i{animation:none}}
 @media (max-width:760px){.st .uzl{font-size:9px;letter-spacing:.12em;padding:3px 8px}}
 .st.uz::after{display:none!important;animation:none!important}
+/* single landscape work with room to spare: picture left, its words in the band to the right, bottom-aligned */
+.detail.single .wk.wide.wside{grid-template-columns:auto minmax(0,var(--tw,400px));grid-template-rows:minmax(0,1fr) auto auto auto;column-gap:var(--g2,48px);row-gap:8px;align-content:center;height:fit-content!important;max-height:100%;align-self:center;margin-block:auto}
+.detail.single .wk.wide.wside .wm{grid-column:1;grid-row:1/5;margin-bottom:0;align-self:end}
+.detail.single .wk.wide.wside .wyr{grid-column:2;grid-row:2}
+.detail.single .wk.wide.wside .wh{grid-column:2;grid-row:3}
+.detail.single .wk.wide.wside .wx{grid-column:2;grid-row:4;align-self:start;max-width:none}
+.detail.single .wk.wide.wside .wn{-webkit-line-clamp:unset;display:block}
+.detail.single .wk.wide.wside .wh .wt,.detail.single .wk.wide.wside .wt{font-size:clamp(26px,2.4vw,44px)}
 </style>
 </head>
 <body class="intro">
@@ -2295,7 +2303,17 @@ function sizeStrip(){var s=$("wstrip"),tr=$("wtrack");if(!L.length||!tr.children
   /* a single wide piece: its words must stay on screen, so the picture yields whatever the words need */
   if(wide||(L.length===1&&!mob)){var c0=tr.children[0],m0=c0&&c0.querySelector(".wm");
     var need=function(){var b=c0.offsetHeight;[].forEach.call(c0.children,function(e){if(e.offsetParent===c0||e.offsetParent===c0.offsetParent)b=Math.max(b,(e.offsetParent===c0?0:-c0.offsetTop)+e.offsetTop+e.offsetHeight)});return b};
-    for(var it=0;m0&&it<8;it++){var ov=need()-H+4;if(ov<=0)break;var ar1=m0.offsetWidth/m0.offsetHeight,nh=Math.max(140,m0.offsetHeight-ov);m0.style.height=Math.round(nh)+"px";m0.style.width=Math.round(nh*ar1)+"px"}}
+    var fitH=function(){for(var it=0;m0&&it<8;it++){var ov=need()-H+4;if(ov<=0)break;var ar1=m0.offsetWidth/m0.offsetHeight,nh=Math.max(140,m0.offsetHeight-ov);m0.style.height=Math.round(nh)+"px";m0.style.width=Math.round(nh*ar1)+"px"}};
+    c0.style.maxWidth="";c0.style.marginLeft="";c0.classList.remove("wside");fitH();
+    /* stacked: the words below keep to the picture's width (nothing juts out past it); refit until both agree */
+    if(wide&&m0&&!PLIST[L[0][1]])for(var k3=0;k3<6;k3++){c0.style.maxWidth=m0.offsetWidth+"px";var ov3=need()-H+4;if(ov3<=0)break;var nh4=Math.max(140,m0.offsetHeight-ov3);m0.style.height=Math.round(nh4)+"px";m0.style.width=Math.round(nh4*ar0)+"px"}
+    if(wide&&m0&&!PLIST[L[0][1]])c0.style.maxWidth=m0.offsetWidth+"px";
+    /* stacked, but the picture had to shrink and leaves a wide empty band on the right: put the words in that band, beside the picture */
+    if(wide&&m0&&!PLIST[L[0][1]]){var sw0=m0.offsetWidth,sh0=m0.offsetHeight,tw2=Math.min(440,Math.max(340,Wd*.27)),gap2=Math.max(28,Math.min(56,Wd*.035)),ws2=Math.min(Wd-tw2-gap2,(H-4)*ar0);
+      if(ws2>=sw0*.88&&Wd-sw0>Wd*.16){var mw0=c0.style.maxWidth;c0.style.maxWidth="";c0.classList.add("wside");c0.style.setProperty("--tw",Math.round(Wd-ws2-gap2)+"px");c0.style.setProperty("--g2",Math.round(gap2)+"px");m0.style.width=Math.round(ws2)+"px";m0.style.height=Math.round(ws2/ar0)+"px";
+        for(var k2=0;k2<6&&c0.offsetHeight>H+2;k2++){var nh3=m0.offsetHeight-(c0.offsetHeight-H)-2;m0.style.height=Math.round(nh3)+"px";m0.style.width=Math.round(nh3*ar0)+"px"}
+        /* beside-layout only if the picture stays nearly as big as stacked; otherwise back to the stack */
+        if(m0.offsetWidth<sw0*.88||c0.offsetHeight>H+2){c0.classList.remove("wside");c0.style.maxWidth=mw0;m0.style.width=sw0+"px";m0.style.height=sh0+"px"}}}}
   /* any card in a row: when its words would drop below the frame, the picture gives up the height they need */
   if(!VERT&&L.length>1)[].forEach.call(tr.children,function(c){fitCard(c,H)});
   place2(true)}
