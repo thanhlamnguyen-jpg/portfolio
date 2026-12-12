@@ -1826,6 +1826,10 @@ body:not(.langon) .lang,body:has(.detail.on) .lang{opacity:0;visibility:hidden;p
 @media (hover:none){.tvvs{display:none}}
 @media (max-width:760px){.tvc{padding:26px 4px 0}.tvrow{height:38px}.tvi{width:38px;height:38px}.tvi svg{width:20px;height:20px}.tvtm{font-size:12px;padding:0 4px}.tvbig{width:58px;height:58px;margin:-29px 0 0 -29px}.tvbig svg{width:24px;height:24px}}
 @media (prefers-reduced-motion:reduce){.tvbz.go{animation-duration:.01s}.tvspin{animation-duration:2.4s}}
+.wm.tvprev .tvbig{opacity:1;pointer-events:auto}
+.wk.cur{cursor:default}.wk.cur .wm,.wk.cur .wa{cursor:pointer}
+.wk.cur .wm:has(.tvc),.wk.cur .wm:has(.wv){cursor:default}.wk.cur .wm:has(.tvc) .wa{cursor:pointer}
+.wv .wplay{cursor:pointer}.wv{cursor:default}
 </style>
 </head>
 <body class="intro">
@@ -2333,7 +2337,13 @@ function buildStrip(){var tr=$("wtrack");tr.className="wtrack";tr.style.transiti
     /* key visuals: the roles sit under the picture, bottom right, so the words get the whole column */
     var kv=!YT&&KVI[w[1]]&&KVI[w[1]].n;if(VERT&&kv)tx='<div class="wh"><small class="wkmo">'+esc(label(w))+'</small><h3 class="wt">'+esc(w[2])+'</h3><span class="wke">'+esc((KVI[w[1]].t||["Campaign"]).join(" · "))+'</span>'+offer(w)+'</div>';
     c.innerHTML=VERT?'<div class="wmc"><div class="wm">'+media(w,k)+'</div></div><div class="wtx">'+tx+'<div class="wx">'+brief(w)+'<span class="wa">'+act(w)+'</span>'+roles(w)+'</div></div>':tx+'<div class="wm">'+media(w,k)+'</div>'+ax;
-    c.onclick=function(e){if(dragged){e.preventDefault();return}if(k!==gi){e.preventDefault();show(k);return}openWork(k,e)};
+    c.onclick=function(e){if(dragged){e.preventDefault();return}if(k!==gi){e.preventDefault();show(k);return}
+      /* on the open piece only the picture itself (or its action button) does something; the words around it are just for reading */
+      var tg=e.target,tk=kind(L[k]);
+      if(tk==="yt"){if(!(tg.closest&&tg.closest(".wplay"))){e.preventDefault();return}}
+      else if(tk==="mov"&&L[k][9]==="tvc"){if(!(tg.closest&&tg.closest(".wa"))){e.preventDefault();return}}
+      else if(!(tg.closest&&tg.closest(".wm,.wa"))){e.preventDefault();return}
+      openWork(k,e)};
     c.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();if(k!==gi)show(k);else openWork(k,e)}};
     var fs=c.querySelector(".wfs");if(fs)fs.onclick=function(e){e.stopPropagation();goFull(c.querySelector("video"),!!c.querySelector(".wsnd"))};
     var vl=c.querySelector(".tvvs input");if(vl)["pointerdown","touchstart","mousedown","click","keydown","wheel"].forEach(function(ev){vl.addEventListener(ev,function(e){e.stopPropagation()},{passive:ev!=="click"&&ev!=="keydown"})});
@@ -2542,7 +2552,7 @@ function tvAuto(v){return !(v.dataset.tvc&&(v._up||v.ended||v._heard&&v.paused&&
 /* player polish: controls and cursor fade while a video plays untouched, a buffering ring, double-click for full screen, keyboard like other players */
 /* ===== TVC player: one quiet control bar, like the players people already know ===== */
 function tvM(v){return v&&v.closest(".wm")}
-function tvVolUI(v){var m=tvM(v);if(!m)return;var mu=v.muted||v.volume===0;m.classList.toggle("tvmut",mu);m.classList.toggle("tvlow",!mu&&v.volume<.5);
+function tvVolUI(v){var m=tvM(v);if(!m)return;var mu=v.muted||v.volume===0;m.classList.toggle("tvprev",!!v.muted&&!v._heard);m.classList.toggle("tvmut",mu);m.classList.toggle("tvlow",!mu&&v.volume<.5);
   var r=m.querySelector(".tvvs input");if(r){var x=mu?0:v.volume;r.value=x;r.style.setProperty("--vp",(x*100)+"%")}var b=m.querySelector(".tvvb");if(b)b.setAttribute("aria-label",mu?"Bật tiếng":"Âm lượng")}
 /* sound on for the first time: a silent preview starts over from the beginning, so nothing is missed */
 function tvSound(v,on){if(on){if(!v._heard){v._heard=1;if(!v._up)v.currentTime=0}if(v.volume===0)v.volume=.7;v.muted=false}else v.muted=true;tvVolUI(v)}
@@ -2585,9 +2595,9 @@ function tvAuto(v){return !(v.dataset.tvc&&(v._up||v.ended||v._heard&&v.paused&&
       if(!w.classList.contains("open")){closeVol(w);w.classList.add("open");b.setAttribute("aria-expanded","true");if(v.muted||v.volume===0)tvSound(v,true)}
       else{w.classList.remove("open");b.setAttribute("aria-expanded","false")}return}
     if(t.closest(".tvfb")){stop(e);tvFull(m,v);return}
-    if(t.closest(".tvbig")){stop(e);tvToggle(v,false);return}
+    if(t.closest(".tvbig")){stop(e);tvToggle(v,m.classList.contains("tvprev"));return}
     if(t.closest(".tvc")){stop(e);return}
-    if(t===v||t.closest(".tvbz,.tvspin")){if(volJust){stop(e);volJust=0;return}var wk=m.closest(".wk");if(wk&&!wk.classList.contains("cur")&&!$("detail").classList.contains("single"))return;stop(e);
+    if(t===v||t.closest(".tvbz,.tvspin")){stop(e);volJust=0;return;var wk=m.closest(".wk");if(wk&&!wk.classList.contains("cur")&&!$("detail").classList.contains("single"))return;stop(e);
       if(document.fullscreenElement&&document.fullscreenElement!==m)return;
       /* single click plays / pauses; a quick second click is a double-click for full screen, so wait a beat */
       clearTimeout(clickT);clickT=setTimeout(function(){tvToggle(v,true)},HOVER.matches?220:0)}},true);
