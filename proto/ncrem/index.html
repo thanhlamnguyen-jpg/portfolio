@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>New Choice Reminder · Prototype</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:transparent;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent;color:#2a2a2a}
+body.solo{background:#f3f3f3}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.phone{position:relative;flex:none;border-radius:calc(var(--s)*46px);background:#111;padding:calc(var(--s)*12px);box-shadow:none}
+.screen{position:relative;width:calc(var(--s)*414px);height:calc(var(--s)*736px);border-radius:calc(var(--s)*34px);overflow:hidden;background:#fff;isolation:isolate}
+.screen img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.screen img.in{animation:fade .24s ease-out both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.hs{position:absolute;cursor:pointer;border-radius:8px}
+.hs::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(228,16,95,.16);box-shadow:inset 0 0 0 1.5px rgba(228,16,95,.65);opacity:0;transition:opacity .2s}
+.hint .hs::after{opacity:1}
+@media (hover:hover){.hs:hover::after{opacity:.55}}
+.bar{display:flex;align-items:center;gap:6px;flex:none}
+.bar button{height:36px;min-width:36px;padding:0 12px;border:0;border-radius:18px;background:#fff;color:#3a2a30;font:inherit;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.06)}
+.bar button:hover{background:#fff4f8}
+.bar button:focus-visible{outline:2px solid #e4105f;outline-offset:2px}
+.bar button:disabled{opacity:.4;cursor:default}
+.bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar .sec{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu{position:fixed;inset:0;z-index:5;display:none;align-items:flex-end;justify-content:center;background:rgba(20,8,14,.35);padding:12px}
+.menu.on{display:flex}
+.menu .card{width:min(360px,100%);max-height:80vh;overflow:auto;background:#fff;border-radius:16px;padding:8px;box-shadow:0 20px 50px -20px rgba(0,0,0,.4);animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(16px);opacity:0}}
+.menu h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9a7f8a;padding:10px 12px 6px}
+.menu button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;border:0;background:none;padding:11px 12px;border-radius:10px;font:inherit;font-size:14px;font-weight:500;color:#2a2a2a;cursor:pointer}
+.menu button:hover,.menu button.cur{background:#fdeef4;color:#c40f52}
+.menu button i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35;flex:none}
+.menu button.cur i{opacity:1}
+.tip{position:absolute;left:50%;bottom:calc(var(--s)*24px);transform:translateX(-50%);background:rgba(30,10,18,.82);color:#fff;font-size:12px;font-weight:500;padding:7px 12px;border-radius:14px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s;z-index:3}
+.tip.on{opacity:1}
+@media (max-height:560px){.stage{gap:8px;padding:6px}.bar button{height:30px;min-width:30px;padding:0 10px;font-size:12px}.bar svg{width:14px;height:14px}}
+@media (prefers-reduced-motion:reduce){.screen img.in{animation:none}.menu .card{animation:none}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="phone" id="phone"><div class="screen" id="scr"><div class="tip" id="tip">Chạm vào nút trên màn hình để đi tiếp</div></div></div>
+</div>
+<div class="menu" id="menu" role="dialog" aria-label="Chọn phần"><div class="card"><h3>Đi tới phần</h3><div id="ml"></div></div></div>
+<script src="flow.js"></script>
+<script>
+(function(){
+var F=window.FLOW,cur=-1,hist=[],autoT=0,tipT=0,scr=document.getElementById("scr"),tip=document.getElementById("tip");
+if(window.self===window.top)document.body.classList.add("solo");
+/* screens ship in a few bundles of 16, fetched only when needed */
+var CH=16,chunks={},waiting={};window.NCL=function(c){chunks[c]=2;(waiting[c]||[]).forEach(function(f){f()});waiting[c]=[]};
+function need(i,cb){var c=Math.floor(i/CH);if(chunks[c]===2){cb();return}(waiting[c]=waiting[c]||[]).push(cb);if(!chunks[c]){chunks[c]=1;var sc=document.createElement("script");sc.src="c"+c+".js";document.head.appendChild(sc)}}
+function src(i){return (window.NCI||{})[i]||""}
+function pre(i){need(i,function(){})}
+/* fit the phone into whatever frame it is shown in */
+function fit(){var W=innerWidth-4,H=innerHeight-4;var s=Math.min(W/438,H/760);document.documentElement.style.setProperty("--s",Math.max(.3,s).toFixed(4))}
+addEventListener("resize",fit);fit();
+function section(i){var s=F.sections[0];F.sections.forEach(function(x){if(SECT[i]===x[0])s=x});return s?s[0]:""}
+/* which section a screen belongs to: the last section start reached on the way there */
+var SECT={};
+function go(i,push){if(i===cur)return;clearTimeout(autoT);
+  if(push!==false&&cur>=0)hist.push(cur);
+  var prev=cur;cur=i;
+  F.sections.forEach(function(x){if(x[1]===i)SECT[i]=x[0]});if(!SECT[i]&&prev>=0)SECT[i]=SECT[prev];
+  var old=[].slice.call(scr.querySelectorAll("img"));
+  need(i,function(){if(cur!==i)return;var img=new Image();img.alt=F.screens[i].n;img.className="in";img.src=src(i);
+  img.onload=img.onerror=function(){if(cur!==i){img.remove();return}scr.insertBefore(img,tip);setTimeout(function(){old.forEach(function(o){o.remove()})},260)}});
+  [].slice.call(scr.querySelectorAll(".hs")).forEach(function(h){h.remove()});
+  (F.hs[i]||[]).forEach(function(h){var d=document.createElement("div");d.className="hs";d.setAttribute("role","button");d.tabIndex=0;
+    d.style.left=(h[0]/414*100)+"%";d.style.top=(h[1]/736*100)+"%";d.style.width=(h[2]/414*100)+"%";d.style.height=(h[3]/736*100)+"%";
+    d.onclick=function(e){e.stopPropagation();go(h[4])};d.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go(h[4])}};scr.appendChild(d);pre(h[4])});
+  if(F.back[i]!=null)pre(F.back[i]);
+  if(F.auto[i]){var a=F.auto[i];pre(a[0]);autoT=setTimeout(function(){if(cur===i)go(a[0])},a[1])}
+  (document.getElementById("bk")||{}).disabled=!hist.length;
+  (document.getElementById("sec")||{}).textContent=SECT[i]||"Màn hình";
+  try{history.replaceState(null,"","#"+i)}catch(e){}}
+/* a tap that misses every hotspot shows where the hotspots are, like XD's hint */
+scr.addEventListener("click",function(e){if(e.target.classList.contains("hs"))return;
+  if(F.back[cur]!=null){go(F.back[cur]);return}
+  scr.classList.add("hint");clearTimeout(tipT);tipT=setTimeout(function(){scr.classList.remove("hint")},700)});
+(document.getElementById("bk")||{}).onclick=function(){if(hist.length)go(hist.pop(),false)};
+(document.getElementById("rs")||{}).onclick=function(){hist=[];go(0,false)};
+var menu=document.getElementById("menu"),ml=document.getElementById("ml");
+F.sections.forEach(function(x){var b=document.createElement("button");b.type="button";b.innerHTML="<i></i>"+x[0];b.onclick=function(){menu.classList.remove("on");go(x[1])};ml.appendChild(b)});
+(document.getElementById("mn")||{}).onclick=function(){[].forEach.call(ml.children,function(b,k){b.classList.toggle("cur",F.sections[k][0]===SECT[cur])});menu.classList.add("on");var c=ml.querySelector(".cur")||ml.firstChild;c.focus()};
+menu.onclick=function(e){if(e.target===menu)menu.classList.remove("on")};
+addEventListener("keydown",function(e){if(e.key==="Escape")menu.classList.remove("on");else if(e.key==="Backspace"||e.key==="ArrowLeft"){if(hist.length){e.preventDefault();go(hist.pop(),false)}}});
+addEventListener("hashchange",function(){var n=parseInt(location.hash.slice(1),10);if(!isNaN(n)&&F.screens[n]&&n!==cur)go(n)});
+var start=parseInt((location.hash||"").slice(1),10);go(isNaN(start)||!F.screens[start]?0:start,false);
+/* first visit: one quiet hint that the screens are tappable */
+setTimeout(function(){tip.classList.add("on");setTimeout(function(){tip.classList.remove("on")},2600)},2600);
+})();
+</script>
+</body>
+</html>
